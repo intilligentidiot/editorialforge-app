@@ -102,7 +102,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-medium text-slate-400 mr-1">Samples:</span>
-            <button type="button" data-sample="mech" class="sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition-colors">Mechanical</button>
+            <button type="button" data-sample="mech" class="sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Mechanical</button>
             <button type="button" data-sample="bim" class="sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">AEC / BIM</button>
             <button type="button" data-sample="saas" class="sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">B2B Marketing</button>
             <button type="button" data-sample="cloud" class="sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Tech Ops</button>
@@ -160,12 +160,12 @@
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-base font-semibold text-slate-900">Suggested Visual Opportunities</h2>
-                <span id="opportunities-mode-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">⚡ Instant Draft</span>
+                <span id="opportunities-mode-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">⚡ Ready</span>
               </div>
               <p id="opportunities-subtitle" class="text-xs text-slate-500 mt-0.5">Synthesized directly from your article content &amp; structure.</p>
             </div>
-            <span id="opportunities-count-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              5 found
+            <span id="opportunities-count-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+              0 found
             </span>
           </div>
 
@@ -175,12 +175,11 @@
 
           <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
             <div class="text-xs text-slate-600">
-              <strong id="selected-summary-count" class="text-slate-900">5</strong> visuals selected
+              <strong id="selected-summary-count" class="text-slate-900">0</strong> visuals selected
             </div>
             <button id="btn-go-studio" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5">
               <span>Open in Visual Studio</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
           </div>
         </div>
 
@@ -645,11 +644,11 @@ How Modern Blue-Green Cutover Runs
     // Application State
     const state = {
       activeTab: "content", // 'content' | 'studio'
-      activeSample: "mech",
-      articleTitle: SAMPLE_ARTICLES.mech.title,
-      articleCategory: SAMPLE_ARTICLES.mech.category,
-      articleBody: SAMPLE_ARTICLES.mech.body,
-      detectedTopic: { key: "mech", label: "Mechanical & CAD", hits: ["mechanical", "cad", "sheet metal"] },
+      activeSample: null,
+      articleTitle: "",
+      articleCategory: "",
+      articleBody: "",
+      detectedTopic: null,
       visuals: [],
       activeVisualId: null,
       galleryMode: false,
@@ -660,9 +659,9 @@ How Modern Blue-Green Cutover Runs
         ink: "#0F172A",
         fontPairing: "clean-sans",
         showBrandFooter: true,
-        brandName: "TESLA ENGINEERING INSIGHTS",
+        brandName: "EDITORIAL INSIGHTS",
         brandUrl: "insights.company.com",
-        bannerPhoto: "arch",
+        bannerPhoto: "desk",
         customPhotoDataUrl: null
       }
     };
@@ -2632,11 +2631,15 @@ How Modern Blue-Green Cutover Runs
       const enabledCount = getEnabledVisuals().length;
       document.getElementById("opportunities-count-badge").textContent = `${state.visuals.length} found`;
       document.getElementById("selected-summary-count").textContent = String(enabledCount);
-      document.getElementById("selected-count-pill").textContent = String(enabledCount);
+      const pillCount = document.getElementById("selected-count-pill");
+      if (pillCount) pillCount.textContent = String(enabledCount);
 
       const modeBadge = document.getElementById("opportunities-mode-badge");
       if (modeBadge) {
-        if (state.analysisMode === "gemini") {
+        if (!state.visuals.length) {
+          modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 inline-flex items-center gap-1";
+          modeBadge.innerHTML = `⚡ Ready`;
+        } else if (state.analysisMode === "gemini") {
           modeBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 inline-flex items-center gap-1";
           modeBadge.innerHTML = `<i data-lucide="sparkles" class="w-3 h-3 text-indigo-600"></i> Gemini AI`;
         } else {
@@ -2644,6 +2647,30 @@ How Modern Blue-Green Cutover Runs
           modeBadge.innerHTML = `⚡ Instant Draft`;
         }
         if (window.lucide) window.lucide.createIcons();
+      }
+
+      if (!state.visuals.length) {
+        list.innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center justify-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-slate-800">Clean Slate — Ready for Your Content</h4>
+              <p class="text-xs text-slate-500 max-w-xs mt-1 leading-relaxed">Paste your article draft on the left or try one of the samples above to detect visual opportunities.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" id="btn-quick-sample" class="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-md transition-colors">
+                Try Mechanical Sample
+              </button>
+            </div>
+          </div>
+        `;
+        const qsBtn = document.getElementById("btn-quick-sample");
+        if (qsBtn) {
+          qsBtn.addEventListener("click", () => loadSample("mech", true));
+        }
+        return;
       }
 
       list.innerHTML = state.visuals.map(v => {
@@ -3296,6 +3323,12 @@ How Modern Blue-Green Cutover Runs
       state.articleTitle = document.getElementById("article-title-input").value;
       state.articleCategory = document.getElementById("article-category-input").value;
       state.articleBody = document.getElementById("article-body-input").value;
+
+      if (!state.articleTitle.trim() && !state.articleBody.trim()) {
+        showToast("Please paste an article draft or choose a sample first");
+        return;
+      }
+
       const btn = document.getElementById("btn-analyze");
       const btnSpan = btn ? btn.querySelector("span") : null;
       const origBtnText = btnSpan ? btnSpan.textContent : "";
@@ -3402,8 +3435,19 @@ How Modern Blue-Green Cutover Runs
         document.getElementById("article-title-input").value = "";
         document.getElementById("article-category-input").value = "";
         document.getElementById("article-body-input").value = "";
+        state.articleTitle = "";
+        state.articleCategory = "";
+        state.articleBody = "";
+        state.visuals = [];
+        state.activeVisualId = null;
+        state.activeSample = null;
+        document.querySelectorAll(".sample-btn").forEach(btn => {
+          btn.className = "sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors";
+        });
         updateWordCount();
-        showToast("Editor cleared — paste your own article");
+        renderOpportunitiesList();
+        renderStudio();
+        showToast("Editor cleared — clean slate ready");
       });
       document.getElementById("btn-analyze").addEventListener("click", () => runAnalysis(true, false));
 
@@ -3656,12 +3700,13 @@ How Modern Blue-Green Cutover Runs
         }
       });
 
-      // Boot with server status + saved kits + default sample
+      // Boot with clean slate ready for user's article
       checkServerStatus();
       loadSavedBrandKits();
       renderBrandControls();
-      loadSample("mech", true);
-      switchTab("studio");
+      renderOpportunitiesList();
+      renderStudio();
+      switchTab("content");
     }
 
     document.addEventListener("DOMContentLoaded", initApp);
