@@ -1,0 +1,35 @@
+[
+  {
+    "id": "kit-cobalt",
+    "name": "Corporate Slate & Cobalt",
+    "accent": "#1D4ED8",
+    "surface": "#FFFFFF",
+    "ink": "#0F172A",
+    "fontPairing": "clean-sans",
+    "showBrandFooter": true,
+    "brandName": "ENGINEERING INSIGHTS",
+    "brandUrl": "insights.company.com"
+  },
+  {
+    "id": "kit-editorial",
+    "name": "Warm Editorial Magazine",
+    "accent": "#B45309",
+    "surface": "#FAF8F5",
+    "ink": "#1C1917",
+    "fontPairing": "editorial-serif",
+    "showBrandFooter": true,
+    "brandName": "INDUSTRY REVIEW",
+    "brandUrl": "review.company.com"
+  },
+  {
+    "id": "kit-steel",
+    "name": "Architectural Steel & Teal",
+    "accent": "#0F766E",
+    "surface": "#F8FAFC",
+    "ink": "#1E293B",
+    "fontPairing": "technical-mono",
+    "showBrandFooter": true,
+    "brandName": "TECHNICAL BRIEF",
+    "brandUrl": ""
+  }
+]
