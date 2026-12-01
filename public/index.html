@@ -62,7 +62,7 @@
         </div>
         <span class="font-semibold text-slate-900 tracking-tight text-sm sm:text-base">EditorialForge</span>
         <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
-          Code-Rendered · Non-AI Look
+          Content-Adaptive Studio
         </span>
       </div>
 
@@ -75,12 +75,16 @@
         <button id="tab-studio" type="button" class="px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
           <span class="w-4 h-4 rounded-full bg-slate-300 text-slate-700 text-[10px] flex items-center justify-center font-semibold" id="tab-studio-badge">2</span>
           <span>Visual Studio</span>
-          <span id="selected-count-pill" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">5</span>
+          <span id="selected-count-pill" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold">0</span>
         </button>
       </nav>
 
-      <div class="hidden sm:flex items-center gap-2 shrink-0">
-        <button id="btn-quick-export-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-keys" type="button" title="Configure AI &amp; Photography API Keys" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+          <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span class="hidden sm:inline" id="header-ai-status-pill">API Keys</span>
+        </button>
+        <button id="btn-quick-export-all" type="button" class="hidden sm:flex px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors items-center gap-1.5">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Export Active PNG</span>
         </button>
@@ -98,7 +102,7 @@
         <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 class="text-base font-semibold text-slate-900">Paste Your Blog or Article</h1>
-            <p class="text-xs text-slate-500 mt-0.5">We scan headings, steps, metrics, and comparisons to recommend clean editorial visuals.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Deep content analysis builds adaptive designs, diagrams, metrics, tables &amp; custom scenes.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-medium text-slate-400 mr-1">Samples:</span>
@@ -129,7 +133,7 @@
             </div>
             <div>
               <label for="article-category-input" class="block text-xs font-medium text-slate-700 mb-1">Category Tag</label>
-              <input id="article-category-input" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400" placeholder="e.g. BIM Engineering" />
+              <input id="article-category-input" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400" placeholder="e.g. Oil &amp; Gas Engineering" />
             </div>
           </div>
 
@@ -138,7 +142,12 @@
               <label for="article-body-input" class="block text-xs font-medium text-slate-700">Article Body</label>
               <span id="word-count-label" class="text-[11px] text-slate-400">0 words · 1 min read</span>
             </div>
-            <textarea id="article-body-input" rows="15" class="w-full px-3.5 py-3 text-sm leading-relaxed text-slate-800 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 resize-y font-normal" placeholder="Paste your full article draft here..."></textarea>
+            <textarea id="article-body-input" rows="13" class="w-full px-3.5 py-3 text-sm leading-relaxed text-slate-800 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 resize-y font-normal" placeholder="Paste your full article draft here..."></textarea>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <label for="analysis-focus-input" class="block text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Custom Analysis Instruction (Optional — Zero Limits)</label>
+            <input id="analysis-focus-input" type="text" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-md bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15" placeholder="e.g. Compare carbon steel vs Inconel, draw a piping safety schematic, suggest 5 visuals..." />
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -169,8 +178,16 @@
             </span>
           </div>
 
-          <div id="opportunities-list" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+          <div id="opportunities-list" class="divide-y divide-slate-100 max-h-[480px] overflow-y-auto">
             <!-- Dynamically populated -->
+          </div>
+
+          <!-- Request Extra Custom Visual Directly -->
+          <div class="px-4 py-3 bg-slate-50/70 border-t border-slate-100 flex gap-2">
+            <input id="add-custom-visual-input" type="text" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-slate-900" placeholder="Request another visual (e.g. risk matrix, cost breakdown)..." />
+            <button id="btn-add-custom-visual" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition-colors shrink-0">
+              + Add Visual
+            </button>
           </div>
 
           <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
@@ -180,18 +197,19 @@
             <button id="btn-go-studio" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5">
               <span>Open in Visual Studio</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Anti-AI Design Guardrails Card -->
+        <!-- Dynamic Art Direction Card -->
         <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-start gap-3">
           <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 shrink-0 mt-0.5">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-xs font-semibold text-slate-900">Anti-AI Editorial Guardrails Active</h3>
+            <h3 class="text-xs font-semibold text-slate-900">Content-Driven Adaptive Design Engine</h3>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Every graphic is rendered with deterministic SVG grids, 60-30-10 neutral palettes, crisp vector icons, and real typography—never distorted AI-generated text or glowing neon clichés.
+              Automatically adapts palette, header framing, grid texture, custom bespoke diagrams, and standalone scene illustrations to fit your exact article—exportable as crisp 2x PNG and vector SVG.
             </p>
           </div>
         </div>
@@ -205,15 +223,16 @@
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
             <i data-lucide="palette" class="w-4 h-4 text-slate-600"></i>
-            <span>Brand Kit</span>
+            <span>Design System</span>
           </h2>
           <div class="flex items-center gap-2">
             <button id="btn-save-kit" type="button" class="text-[11px] font-semibold text-blue-700 hover:text-blue-900">Save Kit</button>
             <button id="btn-reset-brand" type="button" class="text-[11px] font-medium text-slate-500 hover:text-slate-900">Reset</button>
           </div>
         </div>
-        <div id="api-status-bar" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-between">
-          <span id="api-status-text">Checking server...</span>
+        <div id="api-status-bar" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-between gap-2">
+          <span id="api-status-text" class="truncate">Checking server...</span>
+          <button id="btn-sidebar-keys" type="button" class="text-[10px] font-semibold text-blue-700 hover:underline shrink-0">Keys</button>
         </div>
 
         <!-- Preset Palettes -->
@@ -250,57 +269,98 @@
           </div>
         </div>
 
-        <!-- Typography Pairing -->
-        <div>
-          <label for="font-pairing-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Typography System</label>
-          <select id="font-pairing-select" class="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15">
-            <option value="clean-sans">Clean Corporate (Inter Sans)</option>
-            <option value="editorial-serif">Editorial Magazine (Georgia + Sans)</option>
-            <option value="technical-mono">Technical Blueprint (Sans + Mono)</option>
-          </select>
+        <!-- Typography, Header & Canvas Texture -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <div>
+            <label for="font-pairing-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Typography System</label>
+            <select id="font-pairing-select" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15">
+              <option value="clean-sans">Clean Corporate (Inter Sans)</option>
+              <option value="editorial-serif">Editorial Magazine (Georgia + Sans)</option>
+              <option value="technical-mono">Technical Blueprint (Sans + Mono)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="header-style-select" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Header Architecture</label>
+              <select id="header-style-select" class="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded-md bg-white text-slate-800">
+                <option value="dark-executive">Dark Executive</option>
+                <option value="editorial-ruled">Editorial Ruled</option>
+                <option value="blueprint-spec">Blueprint Spec</option>
+                <option value="swiss-split">Swiss Accent Bar</option>
+                <option value="minimal-floating">Minimal Clean</option>
+              </select>
+            </div>
+            <div>
+              <label for="canvas-motif-select" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Canvas Texture</label>
+              <select id="canvas-motif-select" class="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded-md bg-white text-slate-800">
+                <option value="dots">Micro Dots</option>
+                <option value="blueprint">CAD Grid + Ticks</option>
+                <option value="ruled">Ruled Lines</option>
+                <option value="diagonal">Drafting Hatch</option>
+                <option value="clean">Pure Surface</option>
+              </select>
+            </div>
+          </div>
         </div>
 
-        <!-- Banner Photo Source (Content-Aware Auto-Matched) -->
-        <div id="banner-photo-controls" class="space-y-2 pt-2 border-t border-slate-100">
+        <!-- Banner Photo Source & Real Image / Art Studio -->
+        <div id="banner-photo-controls" class="space-y-2.5 pt-2 border-t border-slate-100">
           <div class="flex items-center justify-between gap-1">
-            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Banner Photography</span>
-            <span id="auto-topic-badge" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Auto: Mechanical</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-700">Art &amp; Image Studio</span>
+            <span id="auto-topic-badge" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 truncate max-w-[110px]">Auto</span>
           </div>
-          <p id="auto-topic-reason" class="text-[11px] text-slate-500 leading-snug">Matched to article topic keywords automatically.</p>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-photo="mech" class="photo-choice-btn px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-900 bg-slate-900 text-white">Mechanical</button>
-            <button type="button" data-photo="arch" class="photo-choice-btn px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Architecture</button>
-            <button type="button" data-photo="tech" class="photo-choice-btn px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Tech &amp; Cloud</button>
-            <button type="button" data-photo="biz" class="photo-choice-btn px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">B2B Strategy</button>
-            <button type="button" data-photo="desk" class="photo-choice-btn col-span-2 px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">General Editorial Desk</button>
+          <p id="auto-topic-reason" class="text-[11px] text-slate-500 leading-snug">Generate bespoke subject artwork or find real editorial photography.</p>
+
+          <!-- Prompt + Mode Generator -->
+          <div class="space-y-2">
+            <textarea id="custom-backdrop-prompt" rows="2" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 resize-none" placeholder="Describe the image you want (e.g. high-pressure oil piping valve cutaway)..."></textarea>
+            <select id="backdrop-style-select" class="w-full px-2 py-1.5 text-[11px] border border-slate-200 rounded-md bg-white text-slate-700 font-medium">
+              <option value="editorial-illustration" selected>🎨 AI Subject Illustration (Topic Artwork)</option>
+              <option value="technical-cutaway">📐 AI Technical Cutaway / Schematic</option>
+              <option value="isometric-3d">🧊 AI 3D Isometric Modular Scene</option>
+              <option value="photo">📷 Real Editorial Stock Photos (Web Search)</option>
+              <option value="ai-photo">✨ AI Photorealistic / Matched Photo</option>
+              <option value="abstract-editorial">⬛ Modern Swiss / Geometric Motif</option>
+            </select>
+            <button id="btn-generate-backdrop" type="button" class="w-full px-3 py-2 rounded-md text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Generate Image</span>
+            </button>
           </div>
-          <!-- Content-Aware Banner Artwork & Photo Studio -->
-          <div class="pt-2 border-t border-slate-100 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="custom-backdrop-prompt" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-700">Art &amp; Photo Studio</label>
-              <span class="text-[10px] text-slate-400 font-mono">Real &amp; Styled</span>
-            </div>
-            <p class="text-[11px] text-slate-500 leading-snug">Generate editorial photography or styled visuals matching your topic.</p>
-            <input id="custom-backdrop-prompt" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-md text-slate-800 bg-white focus:outline-none focus:ring-1 focus:ring-slate-900" placeholder="e.g. Oil &amp; gas industrial piping valves..." />
-            <div class="flex gap-1.5">
-              <select id="backdrop-style-select" class="flex-1 min-w-0 px-2 py-1.5 text-[11px] border border-slate-200 rounded-md bg-white text-slate-700 font-medium">
-                <option value="photo" selected>📷 Real Editorial Photo (Web Search)</option>
-                <option value="blueprint">📐 CAD Schematic (Technical Vector)</option>
-                <option value="isometric">🧊 Isometric Grid (Abstract 3D)</option>
-                <option value="topo">🌊 Editorial Contours (Minimal Lines)</option>
-                <option value="swiss">⬛ Swiss Blocks (Poster Composition)</option>
-              </select>
-              <button id="btn-generate-backdrop" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors shrink-0">
-                Generate / Find
+
+          <!-- Standalone Generated Image Preview & Usable Actions -->
+          <div id="generated-art-preview-card" class="hidden rounded-lg border border-slate-200 bg-slate-50 p-2 space-y-2">
+            <img id="generated-art-thumb" src="" alt="Generated preview" class="w-full aspect-video object-cover rounded border border-slate-200 bg-slate-900" />
+            <p id="generated-art-caption" class="text-[10px] text-slate-600 leading-snug"></p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-download-generated-png" type="button" class="px-2 py-1 rounded text-[11px] font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100">
+                Download PNG
+              </button>
+              <button id="btn-insert-generated-card" type="button" class="px-2 py-1 rounded text-[11px] font-semibold bg-blue-600 text-white hover:bg-blue-700">
+                + Studio Card
               </button>
             </div>
-            <div id="live-photo-results" class="hidden grid grid-cols-3 gap-1.5 pt-1"></div>
-            <label class="flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-md border border-dashed border-slate-300 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer transition-colors">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              <span>Upload Custom Photo</span>
-              <input id="banner-photo-upload" type="file" accept="image/*" class="hidden" />
-            </label>
           </div>
+
+          <!-- Real Photo Search Thumbnails -->
+          <div id="live-photo-results" class="hidden grid grid-cols-3 gap-1.5 pt-1"></div>
+
+          <!-- Built-in Quick Photo Presets -->
+          <div class="pt-1 border-t border-slate-100">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Quick Built-in Photos</span>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-photo="mech" class="photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-200 bg-white text-slate-700">Mechanical</button>
+              <button type="button" data-photo="arch" class="photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-200 bg-white text-slate-700">Architecture</button>
+              <button type="button" data-photo="tech" class="photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-200 bg-white text-slate-700">Tech &amp; Cloud</button>
+              <button type="button" data-photo="biz" class="photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-200 bg-white text-slate-700">B2B Strategy</button>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-md border border-dashed border-slate-300 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer transition-colors">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Upload Custom Image</span>
+            <input id="banner-photo-upload" type="file" accept="image/*" class="hidden" />
+          </label>
         </div>
 
         <!-- Brand Footer Attribution -->
@@ -309,7 +369,7 @@
             <label for="toggle-show-brand" class="text-xs font-medium text-slate-700">Show Brand Footer</label>
             <input id="toggle-show-brand" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 accent-slate-900 cursor-pointer" />
           </div>
-          <input id="brand-name-input" type="text" value="TESLA ENGINEERING INSIGHTS" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-slate-400" placeholder="Brand or publication name" />
+          <input id="brand-name-input" type="text" value="EDITORIAL INSIGHTS" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:border-slate-400" placeholder="Brand or publication name" />
           <input id="brand-url-input" type="text" value="insights.company.com" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-500 focus:outline-none focus:border-slate-400" placeholder="Optional domain (leave blank to omit)" />
         </div>
       </aside>
@@ -322,7 +382,7 @@
             <!-- Populated by JS -->
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="btn-shuffle-style" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-1.5" title="Rotate layouts and editorial style">
+            <button id="btn-shuffle-style" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-1.5" title="Rotate palette, header framing, texture, and layouts">
               <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
               <span>Vary Design</span>
             </button>
@@ -343,9 +403,13 @@
                 <span id="active-visual-placement" class="text-xs text-slate-500">Top of Article</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/70" id="layout-variant-pills">
+                <div class="flex items-center flex-wrap gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/70" id="layout-variant-pills">
                   <!-- Populated by JS -->
                 </div>
+                <button id="btn-ai-redesign" type="button" title="Let AI invent a brand new content-matched layout specifically for this visual" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1 shadow-sm">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>AI Custom Layout</span>
+                </button>
                 <button id="btn-export-png" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center gap-1.5">
                   <i data-lucide="image-down" class="w-3.5 h-3.5"></i>
                   <span>PNG (2x)</span>
@@ -396,6 +460,41 @@
     </section>
   </main>
 
+  <!-- API Keys Configuration Modal (Helpful for Vercel / Live Cloud Deployment) -->
+  <div id="keys-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-900">AI &amp; Photography API Keys</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Stored securely in your browser only — ideal for live cloud URLs like Vercel.</p>
+        </div>
+        <button id="btn-close-keys" type="button" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">×</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="input-gemini-key" class="block text-xs font-medium text-slate-700 mb-1">Gemini API Key (AI Analysis, Custom Artwork &amp; Adaptive Layouts)</label>
+          <input id="input-gemini-key" type="password" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg font-mono" placeholder="AIzaSy..." />
+          <p class="text-[10px] text-slate-400 mt-1">Server status: <span id="modal-gemini-server-status" class="font-semibold">checking...</span></p>
+        </div>
+        <div>
+          <label for="input-unsplash-key" class="block text-xs font-medium text-slate-700 mb-1">Unsplash Access Key (Optional — Openverse CC photos work without keys)</label>
+          <input id="input-unsplash-key" type="password" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg font-mono" placeholder="Optional Unsplash Access Key" />
+        </div>
+        <div>
+          <label for="input-pexels-key" class="block text-xs font-medium text-slate-700 mb-1">Pexels API Key (Optional)</label>
+          <input id="input-pexels-key" type="password" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg font-mono" placeholder="Optional Pexels Key" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button id="btn-clear-keys" type="button" class="text-xs text-red-600 hover:text-red-700 font-medium">Clear Browser Keys</button>
+        <div class="flex gap-2">
+          <button id="btn-cancel-keys" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button id="btn-save-keys" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Save Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-200 bg-slate-900 text-white px-4 py-2.5 rounded-lg shadow-lg text-xs font-medium flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -414,26 +513,72 @@
 
     const TOPIC_PROFILES = [
       {
+        key: "oilgas",
+        photoKey: "mech",
+        label: "Energy & Process Piping",
+        query: "industrial oil gas pipeline valves steel",
+        keywords: ["oil", "gas", "pipeline", "piping", "flange", "valve", "psi", "bar", "asme", "api 5l", "lng", "flare", "refinery", "offshore", "subsea", "cryogenic", "hydrocarbon", "petroleum", "wellhead", "compressor", "manifold", "boiler", "thermal"]
+      },
+      {
         key: "mech",
+        photoKey: "mech",
         label: "Mechanical & CAD",
         query: "precision CNC machined aluminum mechanical engineering",
-        keywords: ["mechanical", "cad", "solidworks", "cnc", "machining", "sheet metal", "dfm", "tolerance", "gd&t", "fea", "cfd", "gear", "bearing", "turbine", "assembly", "manufacturing", "prototype", "fabrication", "industrial", "hvac", "piping", "product design", "automotive", "caliper", "tooling", "injection molding"]
+        keywords: ["mechanical", "cad", "solidworks", "cnc", "machining", "sheet metal", "dfm", "tolerance", "gd&t", "fea", "cfd", "gear", "bearing", "turbine", "assembly", "manufacturing", "prototype", "fabrication", "industrial", "hvac", "product design", "automotive", "caliper", "tooling", "injection molding"]
       },
       {
         key: "arch",
+        photoKey: "arch",
         label: "Architecture & BIM",
         query: "modern commercial architecture facade glass concrete",
         keywords: ["bim", "revit", "architecture", "architectural", "construction", "structural", "mep", "facade", "building", "civil", "concrete", "steel", "lod", "clash", "subcontractor", "site", "shop drawings", "aec", "floor plan", "rebar"]
       },
       {
-        key: "tech",
-        label: "Tech & Cloud Ops",
+        key: "cyber",
+        photoKey: "tech",
+        label: "Cybersecurity & Zero Trust",
+        query: "cybersecurity network operations center dark glass",
+        keywords: ["cybersecurity", "zero trust", "encryption", "vulnerability", "firewall", "soc", "ransomware", "breach", "authentication", "iam", "compliance", "threat", "siem", "pentest", "tls", "tls", "cve"]
+      },
+      {
+        key: "ai",
+        photoKey: "tech",
+        label: "AI & Data Engineering",
+        query: "modern server cluster neural computing hardware",
+        keywords: ["ai", "machine learning", "llm", "neural", "vector", "rag", "embedding", "transformer", "inference", "training", "gpu", "model", "prompt", "agent", "token", "fine-tuning", "dataset", "analytics"]
+      },
+      {
+        key: "cloud",
+        photoKey: "tech",
+        label: "Cloud & DevOps Systems",
         query: "enterprise server infrastructure modern data center",
-        keywords: ["cloud", "database", "migration", "server", "api", "software", "devops", "kubernetes", "docker", "latency", "uptime", "cdc", "replication", "cybersecurity", "infrastructure", "data center", "microservices", "deployment", "backend", "sql"]
+        keywords: ["cloud", "database", "migration", "server", "api", "software", "devops", "kubernetes", "docker", "latency", "uptime", "cdc", "replication", "infrastructure", "data center", "microservices", "deployment", "backend", "sql"]
+      },
+      {
+        key: "health",
+        photoKey: "arch",
+        label: "Healthcare & MedTech",
+        query: "modern hospital clinical laboratory clean equipment",
+        keywords: ["healthcare", "clinical", "medical", "patient", "diagnostic", "hospital", "fda", "hipaa", "biotech", "pharma", "telehealth", "imaging", "surgical", "genomic", "therapy", "lab"]
+      },
+      {
+        key: "finance",
+        photoKey: "biz",
+        label: "FinTech & Capital Markets",
+        query: "modern financial skyscraper district glass",
+        keywords: ["fintech", "banking", "treasury", "liquidity", "audit", "underwriting", "portfolio", "valuation", "ebitda", "margin", "capital", "yield", "ledger", "payment", "compliance", "settlement"]
+      },
+      {
+        key: "sustainability",
+        photoKey: "arch",
+        label: "CleanTech & Sustainability",
+        query: "solar wind renewable energy landscape infrastructure",
+        keywords: ["solar", "wind", "renewable", "battery", "grid", "carbon", "emissions", "esg", "net zero", "hydrogen", "sustainability", "ev", "charging", "decarbonization", "photovoltaic"]
       },
       {
         key: "biz",
-        label: "B2B Strategy & Marketing",
+        photoKey: "biz",
+        label: "B2B Strategy & Growth",
         query: "modern corporate boardroom strategy workspace",
         keywords: ["marketing", "seo", "b2b", "saas", "cac", "roi", "sales", "pipeline", "inbound", "demand", "paid ads", "content engine", "brand", "conversion", "revenue", "growth", "acquisition", "lead", "funnel", "strategy"]
       }
@@ -441,7 +586,7 @@
 
     function detectArticleTopic(title, category, body) {
       const text = `${title || ""} ${category || ""} ${body || ""}`.toLowerCase();
-      let best = { key: "desk", label: "General Editorial", score: 0, hits: [], query: "minimalist editorial workspace" };
+      let best = { key: "desk", photoKey: "desk", label: "General Editorial", score: 0, hits: [], query: "minimalist editorial workspace architecture" };
       for (const profile of TOPIC_PROFILES) {
         let score = 0;
         const hits = [];
@@ -454,7 +599,7 @@
           }
         }
         if (score > best.score) {
-          best = { key: profile.key, label: profile.label, score, hits, query: profile.query };
+          best = { key: profile.key, photoKey: profile.photoKey, label: profile.label, score, hits, query: profile.query };
         }
       }
       return best;
@@ -556,7 +701,8 @@ How Modern Blue-Green Cutover Runs
         { id: "kpi-strip", label: "Data Gauges" },
         { id: "highlight-split", label: "Spotlight Poster" },
         { id: "bar-chart", label: "Bar Chart" },
-        { id: "big-type-grid", label: "Editorial Blocks" }
+        { id: "big-type-grid", label: "Editorial Blocks" },
+        { id: "spec-datasheet", label: "Spec Datasheet" }
       ],
       comparison: [
         { id: "editorial-table", label: "VS Split Poster" },
@@ -571,17 +717,21 @@ How Modern Blue-Green Cutover Runs
         { id: "pocket-guide", label: "Reference Card" }
       ],
       timeline: [
-        { id: "milestone-track", label: "Milestone Track" }
+        { id: "milestone-track", label: "Milestone Track" },
+        { id: "editorial-chronology", label: "Stepped Chronology" },
+        { id: "vertical-evolution", label: "Vertical Evolution" }
       ],
       pillars: [
-        { id: "architectural-pillars", label: "Architectural Pillars" }
+        { id: "architectural-pillars", label: "Architectural Pillars" },
+        { id: "editorial-quadrant", label: "2×2 Quadrant" },
+        { id: "pyramid-layers", label: "Tiered Pyramid" }
       ],
       quote: [
         { id: "magazine-quote", label: "Magazine Quote" },
         { id: "dark-thesis", label: "Dark Thesis Poster" }
       ],
       custom: [
-        { id: "ai-bespoke", label: "AI Bespoke Diagram" }
+        { id: "ai-bespoke", label: "AI Bespoke Design" }
       ]
     };
 
@@ -594,17 +744,29 @@ How Modern Blue-Green Cutover Runs
       timeline: { label: "Timeline", icon: "milestone", dims: { w: 1200, h: 680 } },
       pillars: { label: "Framework Pillars", icon: "columns-3", dims: { w: 1200, h: 680 } },
       quote: { label: "Pull-Quote Card", icon: "quote", dims: { w: 1200, h: 560 } },
-      custom: { label: "AI Bespoke Diagram", icon: "sparkles", dims: { w: 1200, h: 720 } }
+      custom: { label: "Bespoke Visual", icon: "sparkles", dims: { w: 1200, h: 720 } }
     };
 
-    // Distinct default art direction per detected industry/topic so consecutive articles never look identical
+    // Content-matched Design Systems per Domain (colors, header framing, canvas motif, fonts, layout defaults)
     const TOPIC_DESIGN_DIRECTIONS = {
+      oilgas: {
+        preset: "custom",
+        accent: "#D97706",
+        surface: "#F8FAFC",
+        ink: "#0B132B",
+        fontPairing: "technical-mono",
+        headerStyle: "blueprint-spec",
+        canvasMotif: "blueprint",
+        layouts: { banner: "photo-editorial", process: "horizontal-stepper", stats: "spec-datasheet", checklist: "pocket-guide", comparison: "contrast-cards", timeline: "milestone-track", pillars: "architectural-pillars", quote: "dark-thesis" }
+      },
       mech: {
         preset: "arch",
         accent: "#0F766E",
         surface: "#F8FAFC",
         ink: "#1E293B",
         fontPairing: "technical-mono",
+        headerStyle: "blueprint-spec",
+        canvasMotif: "blueprint",
         layouts: { banner: "swiss-grid", process: "horizontal-stepper", stats: "kpi-strip", checklist: "two-col-checklist", comparison: "contrast-cards", timeline: "milestone-track", pillars: "architectural-pillars", quote: "dark-thesis" }
       },
       arch: {
@@ -613,7 +775,69 @@ How Modern Blue-Green Cutover Runs
         surface: "#FFFFFF",
         ink: "#0F172A",
         fontPairing: "clean-sans",
+        headerStyle: "swiss-split",
+        canvasMotif: "diagonal",
         layouts: { banner: "split-editorial", process: "bento-grid", stats: "highlight-split", checklist: "audit-list", comparison: "editorial-table", timeline: "editorial-chronology", pillars: "architectural-pillars", quote: "magazine-quote" }
+      },
+      cyber: {
+        preset: "custom",
+        accent: "#DC2626",
+        surface: "#F8FAFC",
+        ink: "#090D16",
+        fontPairing: "technical-mono",
+        headerStyle: "dark-executive",
+        canvasMotif: "dots",
+        layouts: { banner: "duotone-poster", process: "vertical-timeline", stats: "highlight-split", checklist: "pocket-guide", comparison: "dark-light-split", timeline: "vertical-evolution", pillars: "pyramid-layers", quote: "dark-thesis" }
+      },
+      ai: {
+        preset: "custom",
+        accent: "#4F46E5",
+        surface: "#FFFFFF",
+        ink: "#0F172A",
+        fontPairing: "clean-sans",
+        headerStyle: "minimal-floating",
+        canvasMotif: "dots",
+        layouts: { banner: "editorial-framed", process: "bento-grid", stats: "big-type-grid", checklist: "pillar-columns", comparison: "shift-ribbons", timeline: "editorial-chronology", pillars: "editorial-quadrant", quote: "dark-thesis" }
+      },
+      cloud: {
+        preset: "forest",
+        accent: "#15803D",
+        surface: "#FCFDFB",
+        ink: "#14261C",
+        fontPairing: "technical-mono",
+        headerStyle: "dark-executive",
+        canvasMotif: "dots",
+        layouts: { banner: "photo-editorial", process: "bento-grid", stats: "kpi-strip", checklist: "two-col-checklist", comparison: "contrast-cards", timeline: "milestone-track", pillars: "architectural-pillars", quote: "dark-thesis" }
+      },
+      health: {
+        preset: "custom",
+        accent: "#0D9488",
+        surface: "#F4FBF9",
+        ink: "#132A2E",
+        fontPairing: "clean-sans",
+        headerStyle: "minimal-floating",
+        canvasMotif: "clean",
+        layouts: { banner: "split-editorial", process: "vertical-timeline", stats: "kpi-strip", checklist: "audit-list", comparison: "editorial-table", timeline: "milestone-track", pillars: "editorial-quadrant", quote: "magazine-quote" }
+      },
+      finance: {
+        preset: "custom",
+        accent: "#991B1B",
+        surface: "#FCF9F4",
+        ink: "#1C1917",
+        fontPairing: "editorial-serif",
+        headerStyle: "editorial-ruled",
+        canvasMotif: "ruled",
+        layouts: { banner: "editorial-framed", process: "horizontal-stepper", stats: "big-type-grid", checklist: "pillar-columns", comparison: "contrast-cards", timeline: "editorial-chronology", pillars: "pyramid-layers", quote: "magazine-quote" }
+      },
+      sustainability: {
+        preset: "forest",
+        accent: "#059669",
+        surface: "#F5FBF7",
+        ink: "#0F2417",
+        fontPairing: "clean-sans",
+        headerStyle: "swiss-split",
+        canvasMotif: "clean",
+        layouts: { banner: "photo-editorial", process: "cycle-loop", stats: "highlight-split", checklist: "two-col-checklist", comparison: "shift-ribbons", timeline: "milestone-track", pillars: "pyramid-layers", quote: "magazine-quote" }
       },
       biz: {
         preset: "editorial",
@@ -621,15 +845,9 @@ How Modern Blue-Green Cutover Runs
         surface: "#FAF8F5",
         ink: "#1C1917",
         fontPairing: "editorial-serif",
+        headerStyle: "editorial-ruled",
+        canvasMotif: "ruled",
         layouts: { banner: "photo-editorial", process: "bento-grid", stats: "highlight-split", checklist: "audit-list", comparison: "editorial-table", timeline: "editorial-chronology", pillars: "editorial-quadrant", quote: "magazine-quote" }
-      },
-      tech: {
-        preset: "forest",
-        accent: "#15803D",
-        surface: "#FCFDFB",
-        ink: "#14261C",
-        fontPairing: "technical-mono",
-        layouts: { banner: "photo-editorial", process: "bento-grid", stats: "kpi-strip", checklist: "two-col-checklist", comparison: "contrast-cards", timeline: "milestone-track", pillars: "architectural-pillars", quote: "dark-thesis" }
       },
       desk: {
         preset: "editorial",
@@ -637,6 +855,8 @@ How Modern Blue-Green Cutover Runs
         surface: "#FAF8F5",
         ink: "#1C1917",
         fontPairing: "editorial-serif",
+        headerStyle: "editorial-ruled",
+        canvasMotif: "clean",
         layouts: { banner: "split-editorial", process: "horizontal-stepper", stats: "kpi-strip", checklist: "audit-list", comparison: "editorial-table", timeline: "milestone-track", pillars: "editorial-quadrant", quote: "magazine-quote" }
       }
     };
@@ -652,12 +872,16 @@ How Modern Blue-Green Cutover Runs
       visuals: [],
       activeVisualId: null,
       galleryMode: false,
+      lastGeneratedAsset: null, // { pngDataUrl, svgText, caption }
+      serverStatus: { geminiEnabled: false, unsplashEnabled: false, pexelsEnabled: false },
       brand: {
         preset: "cobalt",
         accent: "#1D4ED8",
         surface: "#FFFFFF",
         ink: "#0F172A",
         fontPairing: "clean-sans",
+        headerStyle: "dark-executive",
+        canvasMotif: "dots",
         showBrandFooter: true,
         brandName: "EDITORIAL INSIGHTS",
         brandUrl: "insights.company.com",
@@ -665,6 +889,38 @@ How Modern Blue-Green Cutover Runs
         customPhotoDataUrl: null
       }
     };
+
+    function getStoredApiKeys() {
+      try {
+        return {
+          geminiKey: localStorage.getItem("ef_gemini_key") || "",
+          unsplashKey: localStorage.getItem("ef_unsplash_key") || "",
+          pexelsKey: localStorage.getItem("ef_pexels_key") || ""
+        };
+      } catch {
+        return { geminiKey: "", unsplashKey: "", pexelsKey: "" };
+      }
+    }
+
+    function getApiHeaders(extra = {}) {
+      const k = getStoredApiKeys();
+      const headers = { ...extra };
+      if (k.geminiKey) headers["x-gemini-key"] = k.geminiKey;
+      if (k.unsplashKey) headers["x-unsplash-key"] = k.unsplashKey;
+      if (k.pexelsKey) headers["x-pexels-key"] = k.pexelsKey;
+      return headers;
+    }
+
+    function applyDesignSystem(ds) {
+      if (!ds) return;
+      if (ds.accent && /^#[0-9A-Fa-f]{6}$/.test(ds.accent)) state.brand.accent = ds.accent;
+      if (ds.surface && /^#[0-9A-Fa-f]{6}$/.test(ds.surface)) state.brand.surface = ds.surface;
+      if (ds.ink && /^#[0-9A-Fa-f]{6}$/.test(ds.ink)) state.brand.ink = ds.ink;
+      if (ds.fontPairing) state.brand.fontPairing = ds.fontPairing;
+      if (ds.headerStyle) state.brand.headerStyle = ds.headerStyle;
+      if (ds.canvasMotif) state.brand.canvasMotif = ds.canvasMotif;
+      state.brand.preset = ds.preset || "custom";
+    }
 
     // Utilities
     function escapeXml(str) {
@@ -733,75 +989,131 @@ How Modern Blue-Green Cutover Runs
       return Math.abs(h);
     }
 
-    function generateEditorialBackdropDataUri(promptText, styleKey) {
+    function sanitizeInnerSvgXml(raw) {
+      let s = String(raw || "").trim()
+        .replace(/^```(?:xml|svg|html)?\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .replace(/<\/?svg[^>]*>/gi, "");
+      s = s.replace(/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;");
+      s = s.replace(/(<(?:text|tspan)\b[^>]*>)([\s\S]*?)(<\/(?:text|tspan)>)/gi, (_m, open, inner, close) => {
+        return open + inner.replace(/<(?!\/?tspan\b)/gi, "&lt;") + close;
+      });
+      return s;
+    }
+
+    // Converts standalone SVG string into crisp base64 PNG so banners & downloads NEVER suffer SVG-in-SVG canvas blocking
+    function svgStringToPngDataUrl(svgString, w = 1200, h = 630) {
+      return new Promise((resolve, reject) => {
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(svgString, "image/svg+xml");
+          if (doc.querySelector("parsererror")) {
+            return reject(new Error("Invalid SVG markup returned"));
+          }
+          const img = new Image();
+          const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          img.onload = () => {
+            try {
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              URL.revokeObjectURL(url);
+              resolve(canvas.toDataURL("image/png"));
+            } catch (err) {
+              URL.revokeObjectURL(url);
+              reject(err);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("Failed to rasterize SVG image"));
+          };
+          img.src = url;
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function buildLocalVectorSceneSvg(promptText, styleKey) {
       const { accent, surface, ink } = state.brand;
       const seed = hashString((promptText || "editorial") + ":" + styleKey);
+      const lower = String(promptText || "").toLowerCase();
       const w = 1200, h = 630;
-      const midTone = mixHex(ink, surface, 0.78);
       const softAccent = mixHex(accent, ink, 0.55);
+      const lightSlate = mixHex(ink, "#FFFFFF", 0.72);
       let art = "";
 
-      if (styleKey === "blueprint") {
+      if (styleKey === "technical-cutaway" || /pipe|valve|psi|gas|oil|cnc|gear|mech|blueprint|engine/.test(lower)) {
         let grid = "";
-        for (let x = 0; x <= w; x += 40) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="rgba(255,255,255,0.08)" stroke-width="${x % 200 === 0 ? 1.2 : 0.6}" />`;
-        for (let y = 0; y <= h; y += 40) grid += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="${y % 200 === 0 ? 1.2 : 0.6}" />`;
-        const cx = 640 + (seed % 160), cy = 280 + ((seed >> 4) % 90);
-        const r1 = 150 + (seed % 40), r2 = 90 + ((seed >> 3) % 30);
+        for (let x = 0; x <= w; x += 40) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="rgba(255,255,255,0.07)" stroke-width="${x % 200 === 0 ? 1.2 : 0.6}" />`;
+        for (let y = 0; y <= h; y += 40) grid += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-width="${y % 200 === 0 ? 1.2 : 0.6}" />`;
         art = `
+          <defs>
+            <linearGradient id="metalPipe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E293B"/>
+              <stop offset="40%" stop-color="#94A3B8"/>
+              <stop offset="55%" stop-color="#E2E8F0"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </linearGradient>
+          </defs>
           <rect width="${w}" height="${h}" fill="${ink}" />
           ${grid}
-          <circle cx="${cx}" cy="${cy}" r="${r1}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" />
-          <circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="10 6" />
-          <circle cx="${cx}" cy="${cy}" r="36" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" />
-          <line x1="${cx - r1 - 70}" y1="${cy}" x2="${cx + r1 + 70}" y2="${cy}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="6 4" />
-          <line x1="${cx}" y1="${cy - r1 - 70}" x2="${cx}" y2="${cy + r1 + 70}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="6 4" />
-          <rect x="${cx - r1 - 40}" y="${cy - 110}" width="160" height="220" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.4" />
-          <rect x="${cx + 70}" y="${cy - 80}" width="180" height="160" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.5" />
-          <circle cx="${cx - r1}" cy="${cy}" r="5" fill="${accent}" />
-          <circle cx="${cx + r1}" cy="${cy}" r="5" fill="${accent}" />
-          <circle cx="${cx}" cy="${cy - r2}" r="5" fill="#FFFFFF" />
+          <!-- Industrial Manifold & Pressure Gauge Representation -->
+          <rect x="180" y="290" width="840" height="58" rx="6" fill="url(#metalPipe)" opacity="0.9"/>
+          <rect x="410" y="264" width="28" height="110" rx="4" fill="#475569" stroke="rgba(255,255,255,0.3)" />
+          <rect x="760" y="264" width="28" height="110" rx="4" fill="#475569" stroke="rgba(255,255,255,0.3)" />
+          <rect x="572" y="185" width="56" height="115" fill="url(#metalPipe)" />
+          <ellipse cx="600" cy="175" rx="95" ry="22" fill="none" stroke="${accent}" stroke-width="10" />
+          <line x1="510" y1="175" x2="690" y2="175" stroke="${accent}" stroke-width="6" />
+          <circle cx="885" cy="185" r="76" fill="${ink}" stroke="#94A3B8" stroke-width="6" />
+          <circle cx="885" cy="185" r="62" fill="#0F172A" stroke="${accent}" stroke-width="2" stroke-dasharray="4 6" />
+          <line x1="885" y1="185" x2="928" y2="148" stroke="${accent}" stroke-width="4" stroke-linecap="round" />
+          <circle cx="885" cy="185" r="8" fill="#FFFFFF" />
+          <text x="885" y="222" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="13" font-weight="700">PSI / BAR</text>
+          <rect x="180" y="420" width="320" height="80" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="1.5" />
+          <text x="200" y="454" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700">${escapeXml(promptText.slice(0, 32).toUpperCase())}</text>
+          <text x="200" y="478" fill="#94A3B8" font-family="monospace" font-size="12">TECHNICAL ILLUSTRATION · SPEC</text>
         `;
-      } else if (styleKey === "isometric") {
+      } else if (styleKey === "isometric-3d") {
         let blocks = "";
-        for (let row = 0; row < 6; row++) {
+        for (let row = 0; row < 5; row++) {
           for (let col = 0; col < 7; col++) {
             const x = 180 + col * 140 + (row % 2) * 70;
-            const y = 40 + row * 95;
+            const y = 70 + row * 98;
             const pick = (seed + row * 7 + col * 13) % 5;
-            const topC = pick === 0 ? accent : (pick === 1 ? softAccent : mixHex(ink, "#FFFFFF", 0.72));
-            const leftC = mixHex(topC, "#000000", 0.75);
-            const rightC = mixHex(topC, "#000000", 0.55);
+            const topC = pick === 0 ? accent : (pick === 1 ? softAccent : lightSlate);
+            const leftC = mixHex(topC, "#000000", 0.72);
+            const rightC = mixHex(topC, "#000000", 0.52);
             blocks += `
-              <polygon points="${x},${y} ${x + 62},${y + 32} ${x},${y + 64} ${x - 62},${y + 32}" fill="${topC}" opacity="${pick === 0 ? 0.9 : 0.45}" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
-              <polygon points="${x - 62},${y + 32} ${x},${y + 64} ${x},${y + 114} ${x - 62},${y + 82}" fill="${leftC}" opacity="0.55" />
-              <polygon points="${x + 62},${y + 32} ${x},${y + 64} ${x},${y + 114} ${x + 62},${y + 82}" fill="${rightC}" opacity="0.65" />
+              <polygon points="${x},${y} ${x + 62},${y + 32} ${x},${y + 64} ${x - 62},${y + 32}" fill="${topC}" opacity="${pick === 0 ? 0.92 : 0.45}" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+              <polygon points="${x - 62},${y + 32} ${x},${y + 64} ${x},${y + 114} ${x - 62},${y + 82}" fill="${leftC}" opacity="0.65" />
+              <polygon points="${x + 62},${y + 32} ${x},${y + 64} ${x},${y + 114} ${x + 62},${y + 82}" fill="${rightC}" opacity="0.75" />
             `;
           }
         }
         art = `<rect width="${w}" height="${h}" fill="${ink}" />${blocks}`;
-      } else if (styleKey === "topo") {
-        let paths = "";
-        for (let i = 0; i < 14; i++) {
-          const offset = i * 38;
-          const amp = 45 + ((seed + i * 19) % 55);
-          const d = `M -40 ${offset} Q 300 ${offset - amp} 600 ${offset + amp * 0.4} T 1240 ${offset - amp * 0.3}`;
-          paths += `<path d="${d}" fill="none" stroke="${i % 4 === 0 ? accent : 'rgba(255,255,255,0.18)'}" stroke-width="${i % 4 === 0 ? 2.4 : 1.1}" />`;
-        }
-        art = `<rect width="${w}" height="${h}" fill="${midTone}" />${paths}`;
       } else {
-        const shift = (seed % 120);
+        const shift = (seed % 110);
+        let paths = "";
+        for (let i = 0; i < 12; i++) {
+          const offset = i * 44;
+          const amp = 40 + ((seed + i * 19) % 50);
+          paths += `<path d="M -40 ${offset} Q 340 ${offset - amp} 640 ${offset + amp * 0.4} T 1240 ${offset - amp * 0.3}" fill="none" stroke="${i % 4 === 0 ? accent : 'rgba(255,255,255,0.16)'}" stroke-width="${i % 4 === 0 ? 2.4 : 1.1}" />`;
+        }
         art = `
           <rect width="${w}" height="${h}" fill="${ink}" />
-          <rect x="${520 + shift}" y="0" width="240" height="${h}" fill="${accent}" opacity="0.88" />
-          <rect x="${760 + shift}" y="0" width="220" height="340" fill="${mixHex(ink, '#FFFFFF', 0.82)}" />
-          <circle cx="${760 + shift}" cy="340" r="160" fill="${softAccent}" opacity="0.72" />
-          <circle cx="${960}" cy="460" r="95" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
-          <line x1="0" y1="340" x2="${w}" y2="340" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+          ${paths}
+          <rect x="${540 + shift}" y="48" width="260" height="534" rx="8" fill="${accent}" opacity="0.82" />
+          <circle cx="${820 + shift}" cy="295" r="145" fill="${softAccent}" opacity="0.75" />
+          <circle cx="${820 + shift}" cy="295" r="95" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2" />
         `;
       }
 
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${art}</svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${art}</svg>`;
     }
 
     function getFonts() {
@@ -833,11 +1145,45 @@ How Modern Blue-Green Cutover Runs
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.add("translate-y-16", "opacity-0", "pointer-events-none");
-      }, 2600);
+      }, 3200);
     }
 
-    // Intelligent Content-Driven Client-Side Analyzer & Bespoke Diagram Generator
-    function generateLocalBespokeDiagram(topicKey, title) {
+    // Build subject-specific domain visual diagram locally when offline
+    function generateLocalBespokeDiagram(topicKey, title, fullText = "") {
+      if (topicKey === "oilgas") {
+        return `
+          <rect x="88" y="218" width="1024" height="390" rx="12" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#cardShadow)" />
+          <text x="122" y="256" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700" letter-spacing="1.6">SYSTEM PIPING &amp; PRESSURE ISOLATION TOPOLOGY</text>
+          <rect x="122" y="286" width="230" height="170" rx="8" fill="{{SOFT_TINT}}" stroke="{{ACCENT}}" stroke-width="1.5" />
+          <text x="142" y="320" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">High-Pressure Header</text>
+          <text x="142" y="348" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">Rated &gt;10,000 psi subsea</text>
+          <text x="142" y="370" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">Heavy wall API 5L seamless</text>
+          <rect x="142" y="400" width="120" height="32" rx="4" fill="{{ACCENT}}" />
+          <text x="202" y="421" text-anchor="middle" fill="#FFFFFF" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">STAGE 01 · INLET</text>
+
+          <line x1="352" y1="371" x2="438" y2="371" stroke="{{ACCENT}}" stroke-width="3" marker-end="url(#arrowhead)" />
+
+          <rect x="444" y="286" width="290" height="170" rx="8" fill="{{INK}}" />
+          <text x="464" y="320" fill="#FFFFFF" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Isolation &amp; Control Block</text>
+          <text x="464" y="348" fill="#CBD5E1" font-family="{{FONT_BODY}}" font-size="13">ASME B31.3 stress qualification</text>
+          <text x="464" y="370" fill="#CBD5E1" font-family="{{FONT_BODY}}" font-size="13">Zero-leak welded flange joints</text>
+          <rect x="464" y="400" width="160" height="32" rx="4" fill="{{ACCENT}}" />
+          <text x="544" y="421" text-anchor="middle" fill="#FFFFFF" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">NDE &amp; HYDRO-TESTED</text>
+
+          <line x1="734" y1="371" x2="820" y2="371" stroke="{{INK}}" stroke-width="3" marker-end="url(#arrowhead-ink)" />
+
+          <rect x="826" y="286" width="250" height="170" rx="8" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" />
+          <text x="846" y="320" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Thermal / Flare Loop</text>
+          <text x="846" y="348" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">Cryogenic &amp; 1000°F+ swings</text>
+          <text x="846" y="370" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">Corrosion allowance monitoring</text>
+          <rect x="846" y="400" width="140" height="32" rx="4" fill="{{SOFT_TINT}}" stroke="{{ACCENT}}" />
+          <text x="916" y="421" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">CONTINUOUS OPS</text>
+
+          <rect x="122" y="486" width="954" height="92" rx="8" fill="{{SOFT_TINT}}" stroke="{{HAIRLINE}}" />
+          <text x="146" y="520" fill="{{INK}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">INTEGRITY GUARDRAIL:</text>
+          <text x="146" y="546" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="14">${escapeXml(wrapLines(title, 86, 1)[0])}</text>
+        `;
+      }
       if (topicKey === "mech") {
         return `<rect x="120" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
           <rect x="120" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
@@ -846,9 +1192,7 @@ How Modern Blue-Green Cutover Runs
           <text x="192" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">CAD &amp; DFM Audit</text>
           <text x="138" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Bend radii, K-factor &amp; wall limits</text>
           <text x="138" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Uniform sheet thickness checks</text>
-
           <path d="M400,345 L460,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
           <rect x="460" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
           <rect x="460" y="270" width="280" height="6" rx="2" fill="{{INK}}" />
           <circle cx="500" cy="320" r="18" fill="{{SOFT_TINT}}" />
@@ -856,9 +1200,7 @@ How Modern Blue-Green Cutover Runs
           <text x="532" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">3D GD&amp;T Stacks</text>
           <text x="478" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Datum hierarchy evaluation</text>
           <text x="478" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Thermal expansion allowances</text>
-
           <path d="M740,345 L800,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
           <rect x="800" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
           <rect x="800" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
           <circle cx="840" cy="320" r="18" fill="{{SOFT_TINT}}" />
@@ -867,94 +1209,35 @@ How Modern Blue-Green Cutover Runs
           <text x="818" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Standardized tooling access</text>
           <text x="818" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Zero-scrap final part release</text>`;
       }
-      if (topicKey === "arch") {
-        return `<rect x="120" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="120" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-          <circle cx="160" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="160" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">01</text>
-          <text x="192" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">2D Overlays</text>
-          <text x="138" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Siloed discipline drawings</text>
-          <text x="138" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Field clash discovery risk</text>
+      // Generic keyword-extracted conceptual flow for any arbitrary topic!
+      const keySentences = (fullText || "").split(/(?<=[.!?])\s+/).filter(s => s.length > 25 && s.length < 130).slice(0, 3);
+      const b1 = escapeXml((keySentences[0] || "Input Parameters & Constraints").slice(0, 42));
+      const b2 = escapeXml((keySentences[1] || "Core Operational Transformation").slice(0, 42));
+      const b3 = escapeXml((keySentences[2] || "Validated System Outcome").slice(0, 42));
+      return `
+        <rect x="96" y="245" width="300" height="220" rx="12" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#cardShadow)" />
+        <rect x="96" y="245" width="300" height="8" rx="2" fill="{{ACCENT}}" />
+        <text x="122" y="294" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">INPUT · PHASE 01</text>
+        <text x="122" y="330" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="19" font-weight="700">Core Context</text>
+        <text x="122" y="370" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">${b1}</text>
 
-          <path d="M400,345 L460,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
+        <line x1="396" y1="355" x2="444" y2="355" stroke="{{ACCENT}}" stroke-width="3" marker-end="url(#arrowhead)" />
 
-          <rect x="460" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="460" y="270" width="280" height="6" rx="2" fill="{{INK}}" />
-          <circle cx="500" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="500" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">02</text>
-          <text x="532" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Federated 4D BIM</text>
-          <text x="478" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Pre-construction digital clash check</text>
-          <text x="478" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Time-based schedule link</text>
+        <rect x="450" y="245" width="300" height="220" rx="12" fill="{{INK}}" filter="url(#cardShadow)" />
+        <text x="476" y="294" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">CORE · PHASE 02</text>
+        <text x="476" y="330" fill="#FFFFFF" font-family="{{FONT_HEADING}}" font-size="19" font-weight="700">System Mechanism</text>
+        <text x="476" y="370" fill="#CBD5E1" font-family="{{FONT_BODY}}" font-size="13">${b2}</text>
 
-          <path d="M740,345 L800,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
+        <line x1="750" y1="355" x2="798" y2="355" stroke="{{INK}}" stroke-width="3" marker-end="url(#arrowhead-ink)" />
 
-          <rect x="800" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="800" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-          <circle cx="840" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="840" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">03</text>
-          <text x="872" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Trade Execution</text>
-          <text x="818" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Direct-to-fab shop drawings</text>
-          <text x="818" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Zero field change orders</text>`;
-      }
-      if (topicKey === "tech") {
-        return `<rect x="120" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="120" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-          <circle cx="160" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="160" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">01</text>
-          <text x="192" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Event Ingress</text>
-          <text x="138" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">WebSockets &amp; real-time bus</text>
-          <text x="138" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Low-latency fan-out topology</text>
-
-          <path d="M400,345 L460,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
-          <rect x="460" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="460" y="270" width="280" height="6" rx="2" fill="{{INK}}" />
-          <circle cx="500" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="500" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">02</text>
-          <text x="532" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Vector Clock Sync</text>
-          <text x="478" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Backpressure flow management</text>
-          <text x="478" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Zero race-condition state parity</text>
-
-          <path d="M740,345 L800,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
-          <rect x="800" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-          <rect x="800" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-          <circle cx="840" cy="320" r="18" fill="{{SOFT_TINT}}" />
-          <text x="840" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">03</text>
-          <text x="872" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Snapshot Storage</text>
-          <text x="818" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Point-in-time cold persistence</text>
-          <text x="818" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Sub-second recovery guarantees</text>`;
-      }
-      return `<rect x="120" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-        <rect x="120" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-        <circle cx="160" cy="320" r="18" fill="{{SOFT_TINT}}" />
-        <text x="160" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">01</text>
-        <text x="192" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Practitioner Depth</text>
-        <text x="138" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Grounded technical evidence</text>
-        <text x="138" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Specific domain case studies</text>
-
-        <path d="M400,345 L460,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
-        <rect x="460" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-        <rect x="460" y="270" width="280" height="6" rx="2" fill="{{INK}}" />
-        <circle cx="500" cy="320" r="18" fill="{{SOFT_TINT}}" />
-        <text x="500" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">02</text>
-        <text x="532" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Original Assets</text>
-        <text x="478" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Bespoke diagrams &amp; benchmarks</text>
-        <text x="478" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Saveable editorial layouts</text>
-
-        <path d="M740,345 L800,345" stroke="{{ACCENT}}" stroke-width="2.5" marker-end="url(#arrowhead)" />
-
-        <rect x="800" y="270" width="280" height="150" rx="10" fill="{{SURFACE}}" stroke="{{HAIRLINE}}" stroke-width="1.5" filter="url(#softShadow)" />
-        <rect x="800" y="270" width="280" height="6" rx="2" fill="{{ACCENT}}" />
-        <circle cx="840" cy="320" r="18" fill="{{SOFT_TINT}}" />
-        <text x="840" y="326" text-anchor="middle" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="13" font-weight="700">03</text>
-        <text x="872" y="325" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="17" font-weight="700">Commercial Trust</text>
-        <text x="818" y="360" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">High-intent client engagement</text>
-        <text x="818" y="382" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="12.5">Measurable pipeline acceleration</text>`;
+        <rect x="804" y="245" width="300" height="220" rx="12" fill="{{SOFT_TINT}}" stroke="{{ACCENT}}" stroke-width="1.6" filter="url(#cardShadow)" />
+        <text x="830" y="294" fill="{{ACCENT}}" font-family="{{FONT_MONO}}" font-size="12" font-weight="700">OUTCOME · PHASE 03</text>
+        <text x="830" y="330" fill="{{INK}}" font-family="{{FONT_HEADING}}" font-size="19" font-weight="700">Verified Result</text>
+        <text x="830" y="370" fill="{{MUTED_INK}}" font-family="{{FONT_BODY}}" font-size="13">${b3}</text>
+      `;
     }
 
-    function analyzeArticle(title, category, body) {
+    function analyzeArticle(title, category, body, focusInstruction = "") {
       const cleanTitle = (title || "Untitled Editorial Guide").trim();
       const cleanCat = (category || "EDITORIAL GUIDE").trim().toUpperCase();
       const lines = (body || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -965,47 +1248,143 @@ How Modern Blue-Green Cutover Runs
       const topic = detectArticleTopic(cleanTitle, cleanCat, body);
       state.detectedTopic = topic;
       const dir = TOPIC_DESIGN_DIRECTIONS[topic.key] || TOPIC_DESIGN_DIRECTIONS.desk;
+      applyDesignSystem(dir);
 
-      const firstPara = lines.find(l => l.length > 45 && !/^(\d+[\.\)]|#+|-|\*|•|Pillar|20\d\d|")/i.test(l)) || "A structured editorial breakdown distilled directly from your article.";
+      const firstPara = lines.find(l => l.length > 45 && !/^(\d+[\.\)]|#+|-|\*|•|\||Pillar|20\d\d|")/i.test(l)) || "A structured editorial breakdown distilled directly from your article.";
       const introSentence = firstPara.split(/(?<=[.!?])\s+/)[0].slice(0, 145);
 
       const opportunities = [];
 
-      // 1. Blog Hero Banner (always relevant for any blog/article)
+      // 1. Blog Hero Banner
       opportunities.push({
         id: "vis-banner",
         type: "banner",
         enabled: true,
         layout: dir.layouts.banner,
         placement: "Top of Article (Hero)",
-        rationale: `Auto-matched to "${topic.label}" photography${topic.hits.length ? ` (${topic.hits.slice(0, 3).join(", ")})` : ""} with a ${LAYOUT_OPTIONS.banner.find(x => x.id === dir.layouts.banner)?.label || "Editorial"} cover.`,
+        rationale: `Content-adaptive "${topic.label}" art direction (${dir.headerStyle}) with matched editorial cover.`,
         kicker: cleanCat,
         headline: cleanTitle,
         subtitle: introSentence,
         meta: readTime
       });
 
-      // 2. Bespoke Concept Diagram (ONLY if the article explicitly discusses architecture, system flow, or schematics)
-      const hasArchKeyword = /\b(architecture|framework|schematic|ecosystem|pipeline\s+architecture|data\s+flow|cad\s+model|system\s+design|engineering\s+design)\b/i.test(fullText);
-      if (hasArchKeyword) {
+      // 2. Quantitative Metrics & Engineering Specs (detects %, multipliers, $, psi, bar, °F/°C, MW, RPM, ms, mm, etc.)
+      const statMatches = [];
+      const statRegex = /([<>~±]?\s*\d[\d,]*(?:\.\d+)?\s*(?:%|psi|bar|kpa|mpa|°f\+?|\u00b0c\+?|[x×]\b|-fold|mw|gw|kw|rpm|ghz|mhz|tb|gb|mb|mbps|gbps|ms|mm|cm|ft|tons|kg)|[$€£]\s*[\d,]+(?:\.\d+)?(?:k|m|b| billion| million)?|\b[\d,]+\+?\s+(?:days|hours|weeks|months|years|seconds|users|queries|nodes|clusters|revisions)\b)/gi;
+      const sentences = fullText.split(/(?<=[.!?])\s+/);
+      for (const s of sentences) {
+        const m = s.match(statRegex);
+        if (m) {
+          for (const rawVal of m) {
+            const val = rawVal.replace(/\s+/g, " ").trim();
+            if (statMatches.length < 4 && !statMatches.some(x => x.value.toLowerCase() === val.toLowerCase())) {
+              const idx = s.toLowerCase().indexOf(val.toLowerCase());
+              let after = s.slice(idx + val.length).replace(/^[\s,:-]+/, "").split(/[,.;]/)[0].trim();
+              if (after.length < 5) after = s.slice(0, idx).split(/[,.;]/).pop().trim();
+              const labelWords = after.split(/\s+/).slice(0, 4).join(" ");
+              statMatches.push({
+                value: val.replace(/\bx\b/i, "×"),
+                label: (labelWords || "Measured Benchmark").replace(/^(of|in|on|for|with|and|to|at|under)\s+/i, "").slice(0, 28),
+                detail: s.length > 98 ? s.slice(0, 95).trim() + "…" : s
+              });
+            }
+          }
+        }
+      }
+      if (statMatches.length >= 2) {
         opportunities.push({
-          id: "vis-custom",
-          type: "custom",
+          id: "vis-stats",
+          type: "stats",
           enabled: true,
-          layout: "ai-bespoke",
-          placement: "Core Architecture Section",
-          rationale: `Detected discussion of system architecture—built a custom 3-stage ecosystem diagram.`,
-          kicker: "SYSTEM ARCHITECTURE",
-          headline: `${topic.label} System Framework`,
-          subtitle: "Key operational stages and interconnected handoffs.",
-          diagramConcept: `${topic.label} 3-Stage Ecosystem`,
-          svgBody: generateLocalBespokeDiagram(topic.key, cleanTitle)
+          layout: dir.layouts.stats,
+          placement: "Quantitative Highlight",
+          rationale: `Detected ${statMatches.length} concrete figures (${statMatches.map(x => x.value).join(", ")})—rendered with ${dir.layouts.stats}.`,
+          kicker: "KEY BENCHMARKS & SPECS",
+          headline: "Key Metrics & Operating Parameters",
+          subtitle: "Quantitative benchmarks extracted directly from your draft.",
+          items: statMatches
         });
       }
 
-      // 3. Chronological Timeline (detects 3+ dated milestones, years, quarters, or week/month phases)
+      // 3. Markdown Tables OR "vs." Bullets OR Prose Contrasts -> Comparison
+      const mdTableRows = lines.filter(l => /^\|.*\|$/.test(l) && !/^\|\s*[-:]+/.test(l));
+      if (mdTableRows.length >= 3) {
+        const parseCells = (r) => r.split("|").map(c => c.trim()).filter(Boolean);
+        const hdr = parseCells(mdTableRows[0]);
+        if (hdr.length >= 2) {
+          const colA = hdr.length >= 3 ? hdr[1] : hdr[0];
+          const colB = hdr.length >= 3 ? hdr[2] : hdr[1];
+          const rows = mdTableRows.slice(1, 5).map(r => {
+            const cells = parseCells(r);
+            return hdr.length >= 3
+              ? { dimension: cells[0] || "Criterion", left: cells[1] || "-", right: cells[2] || "-" }
+              : { dimension: "Comparison", left: cells[0] || "-", right: cells[1] || "-" };
+          });
+          opportunities.push({
+            id: "vis-comparison",
+            type: "comparison",
+            enabled: true,
+            layout: dir.layouts.comparison,
+            placement: "Comparison Table Section",
+            rationale: `Parsed Markdown comparison table comparing "${colA}" and "${colB}".`,
+            kicker: "COMPARATIVE ANALYSIS",
+            headline: `${colA} vs. ${colB}`,
+            subtitle: "Direct parameter comparison extracted from your table.",
+            colA: colA.slice(0, 28),
+            colB: colB.slice(0, 28),
+            rows
+          });
+        }
+      } else {
+        const vsHeadingLine = lines.find(l => /\b(?:vs\.?|versus|compared to)\b/i.test(l) && l.length < 95 && !/^[-•*]/.test(l));
+        const vsBulletLines = lines.filter(l => /^[-•*]\s+/.test(l) && /\b(?:vs\.?|versus)\b/i.test(l));
+        if (vsBulletLines.length >= 2) {
+          let colA = "Baseline Approach";
+          let colB = "Recommended Approach";
+          if (vsHeadingLine) {
+            const splitVs = vsHeadingLine.replace(/^#+\s*/, "").split(/\b(?:vs\.?|versus|compared to)\b/i);
+            if (splitVs.length >= 2) {
+              colA = splitVs[0].replace(/^.*:\s*/, "").trim().slice(0, 28) || colA;
+              colB = splitVs[1].trim().slice(0, 28) || colB;
+            }
+          }
+          const rows = vsBulletLines.slice(0, 4).map(l => {
+            const clean = l.replace(/^[-•*]\s+/, "");
+            const colonIdx = clean.indexOf(":");
+            let dim = "Factor";
+            let rest = clean;
+            if (colonIdx > 0 && colonIdx < 32) {
+              dim = clean.slice(0, colonIdx).trim();
+              rest = clean.slice(colonIdx + 1).trim();
+            }
+            const sides = rest.split(/\b(?:vs\.?|versus)\b/i);
+            return {
+              dimension: dim,
+              left: (sides[0] || "Conventional").trim().replace(/\.$/, ""),
+              right: (sides[1] || "Modern").trim().replace(/\.$/, "")
+            };
+          });
+          opportunities.push({
+            id: "vis-comparison",
+            type: "comparison",
+            enabled: true,
+            layout: dir.layouts.comparison,
+            placement: "Comparison Section",
+            rationale: `Detected ${rows.length} direct "${colA} vs. ${colB}" contrasts.`,
+            kicker: "SIDE-BY-SIDE COMPARISON",
+            headline: vsHeadingLine ? vsHeadingLine.replace(/^#+\s*/, "") : `${colA} vs. ${colB}`,
+            subtitle: "Direct operational differences highlighted in the draft.",
+            colA,
+            colB,
+            rows
+          });
+        }
+      }
+
+      // 4. Chronological Timeline
       const timelineLines = lines.filter(l => /^((?:19|20)\d{2}|Q[1-4](?:\s+20\d{2})?|Week\s+\d+|Month\s+\d+|Phase\s+[A-Za-z0-9]+)\s*[:—\-]/i.test(l));
-      if (timelineLines.length >= 3) {
+      if (timelineLines.length >= 2) {
         const tIdx = lines.indexOf(timelineLines[0]);
         let tHeading = "Key Milestones & Evolution";
         if (tIdx > 0 && lines[tIdx - 1].length < 85 && !lines[tIdx - 1].endsWith(".") && !lines[tIdx - 1].startsWith("#")) {
@@ -1028,7 +1407,7 @@ How Modern Blue-Green Cutover Runs
           enabled: true,
           layout: dir.layouts.timeline || "milestone-track",
           placement: "Chronology / Roadmap Section",
-          rationale: `Detected ${items.length} chronological milestones (${items.map(x => x.date).join(" → ")})—visualized as an evolution track.`,
+          rationale: `Detected ${items.length} chronological milestones (${items.map(x => x.date).join(" → ")}).`,
           kicker: "TIMELINE & EVOLUTION",
           headline: tHeading,
           subtitle: "Chronological progression extracted directly from your draft.",
@@ -1036,45 +1415,8 @@ How Modern Blue-Green Cutover Runs
         });
       }
 
-      // 4. Key Metrics (ONLY if 2+ genuine quantitative figures exist: %, multipliers, currencies, time/counts)
-      const statMatches = [];
-      const statRegex = /(\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?[x×]\b|\b\d+-fold\b|\$[\d,]+(?:\.\d+)?(?:k|m|b| billion| million)?|€[\d,]+(?:k|m|b)?|\b[\d,]+\+?\s+(?:days|hours|weeks|months|seconds|ms|users|queries|nodes|clusters|revisions)\b|\b0\s+\w+\b)/gi;
-      const sentences = fullText.split(/(?<=[.!?])\s+/);
-      for (const s of sentences) {
-        const m = s.match(statRegex);
-        if (m) {
-          for (const val of m) {
-            if (statMatches.length < 3 && !statMatches.some(x => x.value.toLowerCase() === val.toLowerCase())) {
-              const idx = s.toLowerCase().indexOf(val.toLowerCase());
-              let after = s.slice(idx + val.length).replace(/^[\s,:-]+/, "").split(/[,.;]/)[0].trim();
-              if (after.length < 6) after = s.slice(0, idx).split(/[,.;]/).pop().trim();
-              const labelWords = after.split(/\s+/).slice(0, 4).join(" ");
-              statMatches.push({
-                value: val.toUpperCase().replace("X", "×"),
-                label: (labelWords || "Measured Impact").replace(/^(of|in|on|for|with|and|to)\s+/i, ""),
-                detail: s.length > 98 ? s.slice(0, 95).trim() + "…" : s
-              });
-            }
-          }
-        }
-      }
-      if (statMatches.length >= 2) {
-        opportunities.push({
-          id: "vis-stats",
-          type: "stats",
-          enabled: true,
-          layout: dir.layouts.stats,
-          placement: "After Introduction",
-          rationale: `Found ${statMatches.length} concrete figures (${statMatches.map(x => x.value).join(", ")})—ideal for a data-gauge infographic.`,
-          kicker: "KEY BENCHMARKS",
-          headline: "Measured Impact at a Glance",
-          subtitle: "Quantitative results highlighted directly in the article.",
-          items: statMatches
-        });
-      }
-
-      // 5. Framework / Concept Pillars (detects structured Pillar, Principle, Factor, or markdown sections)
-      const pillarLines = lines.filter(l => /^(?:Pillar|Principle|Factor|Type|Reason|Strategy|Benefit|Rule|Tenet|Element)\s+\d+\s*[:—\-]/i.test(l) || /^#{2,3}\s+(?:Pillar|Principle|Factor|Rule|Strategy)\s+\d+/i.test(l));
+      // 5. Framework Pillars OR Markdown Multi-Subheadings (## / ###)
+      const pillarLines = lines.filter(l => /^(?:Pillar|Principle|Factor|Type|Reason|Strategy|Benefit|Rule|Tenet|Element|Component)\s+\d+\s*[:—\-]/i.test(l) || /^#{2,3}\s+(?:Pillar|Principle|Factor|Rule|Strategy)\s+\d+/i.test(l));
       if (pillarLines.length >= 3) {
         const pIdx = lines.indexOf(pillarLines[0]);
         let pHeading = "Core Strategic Framework";
@@ -1082,7 +1424,7 @@ How Modern Blue-Green Cutover Runs
           pHeading = lines[pIdx - 1];
         }
         const items = pillarLines.slice(0, 4).map((l, idx) => {
-          const stripped = l.replace(/^#{2,3}\s+/, "").replace(/^(?:Pillar|Principle|Factor|Type|Reason|Strategy|Benefit|Rule|Tenet|Element)\s+\d+\s*[:—\-]\s*/i, "");
+          const stripped = l.replace(/^#{2,3}\s+/, "").replace(/^(?:Pillar|Principle|Factor|Type|Reason|Strategy|Benefit|Rule|Tenet|Element|Component)\s+\d+\s*[:—\-]\s*/i, "");
           const parts = stripped.split(/\s+—\s+|:\s+|\s+-\s+/);
           return {
             num: String(idx + 1).padStart(2, "0"),
@@ -1096,15 +1438,15 @@ How Modern Blue-Green Cutover Runs
           enabled: true,
           layout: dir.layouts.pillars || "architectural-pillars",
           placement: "Core Framework Section",
-          rationale: `Detected ${items.length} structured pillars/principles—fits an architectural framework infographic.`,
-          kicker: "STRATEGIC FRAMEWORK",
+          rationale: `Detected ${items.length} structured pillars/components—formatted dynamically.`,
+          kicker: "CORE FRAMEWORK",
           headline: pHeading,
-          subtitle: "Core foundational principles synthesized from the article.",
+          subtitle: "Core concepts synthesized from the article.",
           items
         });
       }
 
-      // 6. Process Flow (detects 3+ numbered steps, phases, stages, or markdown step headers)
+      // 6. Process Flow
       const numberedLines = lines.filter(l => /^(\d+[\.\)]|Step\s+\d+|Phase\s+\d+|Stage\s+\d+|Workflow\s+\d+)/i.test(l) || /^#{2,4}\s*(\d+[\.\)]|Step\s+\d+|Phase\s+\d+)/i.test(l));
       if (numberedLines.length >= 3) {
         const firstIdx = lines.indexOf(numberedLines[0]);
@@ -1127,7 +1469,7 @@ How Modern Blue-Green Cutover Runs
           enabled: true,
           layout: dir.layouts.process,
           placement: "Workflow Section",
-          rationale: `Detected an explicit ${processSteps.length}-step sequence in your draft—built as a pipeline diagram.`,
+          rationale: `Detected a ${processSteps.length}-stage workflow directly in the text.`,
           kicker: "PROCESS ARCHITECTURE",
           headline: processHeading,
           subtitle: "Sequential execution stages extracted from your article.",
@@ -1135,53 +1477,8 @@ How Modern Blue-Green Cutover Runs
         });
       }
 
-      // 7. Comparison (detects explicit "vs." or "versus" rows or heading contrasts)
-      const vsHeadingLine = lines.find(l => /\bvs\.?\b|\bversus\b/i.test(l) && l.length < 95 && !/^[-•*]/.test(l));
-      const vsBulletLines = lines.filter(l => /^[-•*]\s+/.test(l) && /\bvs\.?\b/i.test(l));
-      if (vsBulletLines.length >= 2) {
-        let colA = "Traditional Approach";
-        let colB = "Modern Approach";
-        if (vsHeadingLine) {
-          const splitVs = vsHeadingLine.replace(/^#+\s*/, "").split(/\bvs\.?\b|\bversus\b/i);
-          if (splitVs.length === 2) {
-            colA = splitVs[0].replace(/^.*:\s*/, "").trim().slice(0, 28) || colA;
-            colB = splitVs[1].trim().slice(0, 28) || colB;
-          }
-        }
-        const rows = vsBulletLines.slice(0, 4).map(l => {
-          const clean = l.replace(/^[-•*]\s+/, "");
-          const colonIdx = clean.indexOf(":");
-          let dim = "Factor";
-          let rest = clean;
-          if (colonIdx > 0 && colonIdx < 32) {
-            dim = clean.slice(0, colonIdx).trim();
-            rest = clean.slice(colonIdx + 1).trim();
-          }
-          const sides = rest.split(/\bvs\.?\b/i);
-          return {
-            dimension: dim,
-            left: (sides[0] || "Manual approach").trim().replace(/\.$/, ""),
-            right: (sides[1] || "Optimized approach").trim().replace(/\.$/, "")
-          };
-        });
-        opportunities.push({
-          id: "vis-comparison",
-          type: "comparison",
-          enabled: true,
-          layout: dir.layouts.comparison,
-          placement: "Comparison Section",
-          rationale: `Detected ${rows.length} direct "${colA} vs. ${colB}" contrasts—built as a side-by-side comparison.`,
-          kicker: "SIDE-BY-SIDE COMPARISON",
-          headline: vsHeadingLine ? vsHeadingLine.replace(/^#+\s*/, "") : `${colA} vs. ${colB}`,
-          subtitle: "Direct operational differences highlighted in the draft.",
-          colA,
-          colB,
-          rows
-        });
-      }
-
-      // 8. Actionable Checklist (detects checkboxes [ ] or action-verb bullets)
-      const pureBullets = lines.filter(l => /^[-•*]\s+/.test(l) && !/\bvs\.?\b/i.test(l));
+      // 7. Actionable Checklist
+      const pureBullets = lines.filter(l => /^[-•*]\s+/.test(l) && !/\b(?:vs\.?|versus)\b/i.test(l));
       if (pureBullets.length >= 3) {
         const firstBIdx = lines.indexOf(pureBullets[0]);
         let checkHeading = "Actionable Checklist & Takeaways";
@@ -1202,7 +1499,7 @@ How Modern Blue-Green Cutover Runs
           enabled: true,
           layout: dir.layouts.checklist,
           placement: "End of Article (Takeaway)",
-          rationale: `Detected ${items.length} actionable verification items—formatted as a saveable checklist graphic.`,
+          rationale: `Extracted ${items.length} verification checkpoints.`,
           kicker: "ACTIONABLE CHECKLIST",
           headline: checkHeading,
           subtitle: "Practical verification items distilled from the article.",
@@ -1210,7 +1507,25 @@ How Modern Blue-Green Cutover Runs
         });
       }
 
-      // 9. Editorial Pull-Quote / Thesis (ONLY if an authentic quote or blockquote exists!)
+      // 8. Bespoke System Diagram (when explicit architecture/flow concepts or user asks for one!)
+      const hasArchConcept = /\b(architecture|framework|schematic|ecosystem|pipeline|topology|workflow|manifold|system|diagram|model)\b/i.test(`${fullText} ${focusInstruction || ""}`);
+      if (hasArchConcept && !opportunities.some(o => o.type === "process")) {
+        opportunities.push({
+          id: "vis-custom",
+          type: "custom",
+          enabled: true,
+          layout: "ai-bespoke",
+          placement: "Core Concept Section",
+          rationale: `Synthesized a topic-specific visual schematic tailored to "${topic.label}".`,
+          kicker: "BESPOKE VISUAL CONCEPT",
+          headline: focusInstruction ? focusInstruction.slice(0, 56) : `${topic.label} Architecture`,
+          subtitle: "Custom schematic synthesized directly from your article's domain concepts.",
+          diagramConcept: focusInstruction || `${topic.label} Visual Architecture`,
+          svgBody: generateLocalBespokeDiagram(topic.key, cleanTitle, fullText)
+        });
+      }
+
+      // 9. Pull-Quote
       const quotedLine = lines.find(l => /^>\s*.{25,200}$/.test(l) || /^[“"][^”"]{25,220}[”"]$/.test(l));
       if (quotedLine) {
         const quoteText = quotedLine.replace(/^>\s*/, "").replace(/^[“"]|[”"]$/g, "").trim();
@@ -1220,7 +1535,7 @@ How Modern Blue-Green Cutover Runs
           enabled: true,
           layout: dir.layouts.quote || "magazine-quote",
           placement: "Featured Insight Callout",
-          rationale: "Detected a strong standalone quote in your article—ideal as a shareable magazine pull-quote graphic.",
+          rationale: "Extracted authentic blockquote as an editorial pull-quote graphic.",
           kicker: "EDITORIAL INSIGHT",
           headline: quoteText,
           subtitle: cleanTitle,
@@ -1231,7 +1546,7 @@ How Modern Blue-Green Cutover Runs
       return opportunities;
     }
 
-    // SVG Renderers (Agency-grade editorial infographics & blog banners — zero UI-section flatness)
+    // SVG Renderers (Content-Adaptive Editorial Graphics & Infographics)
     const SVG_ICONS = {
       layers: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
       target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
@@ -1241,8 +1556,25 @@ How Modern Blue-Green Cutover Runs
       check: '<polyline points="20 6 9 17 4 12"/>',
       x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
       compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
-      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+      gauge: '<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+      wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
     };
+
+    function getSmartIcon(text, fallbackIdx = 0) {
+      const s = String(text || "").toLowerCase();
+      if (/\b(psi|bar|temp|heat|flare|thermal|pressure|gauge|flow)\b|°f|°c/.test(s)) return "gauge";
+      if (/\b(pipe|valve|cnc|weld|machin|tool|gear|bend|sheet|metal|fabricat)\b/.test(s)) return "wrench";
+      if (/\b(cloud|server|api|data|db|database|cluster|node|cdc|network|ai|llm|gpu)\b/.test(s)) return "server";
+      if (/\b(safe|security|risk|shield|audit|verify|compliance|protect|clash)\b/.test(s)) return "shield";
+      if (/\b(fast|speed|energy|power|mw|kw|latency|real-time)\b/.test(s)) return "zap";
+      if (/\b(cost|roi|revenue|margin|profit|metric|rate|percent)\b|\$|€/.test(s)) return "chart";
+      if (/\b(day|hour|week|month|year|time|schedule|phase)\b/.test(s)) return "calendar";
+      const pool = ["compass", "layers", "target", "chart"];
+      return pool[fallbackIdx % pool.length];
+    }
 
     function svgIcon(name, x, y, size, color, strokeW = 2) {
       const path = SVG_ICONS[name] || SVG_ICONS.layers;
@@ -1252,6 +1584,7 @@ How Modern Blue-Green Cutover Runs
 
     function commonDefs(accent, surface, ink) {
       const dotColor = mixHex(ink, surface, 0.14);
+      const lineColor = mixHex(ink, surface, 0.08);
       const darkAccent = mixHex(accent, "#000000", 0.72);
       const lightInk = mixHex(ink, "#FFFFFF", 0.85);
       return `
@@ -1264,6 +1597,13 @@ How Modern Blue-Green Cutover Runs
           </filter>
           <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.15" fill="${dotColor}" />
+          </pattern>
+          <pattern id="blueprintGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="${lineColor}" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.3" fill="${accent}" fill-opacity="0.25" />
+          </pattern>
+          <pattern id="ruledLines" width="40" height="28" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="28" x2="40" y2="28" stroke="${lineColor}" stroke-width="1" />
           </pattern>
           <pattern id="darkDotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.11)" />
@@ -1279,7 +1619,6 @@ How Modern Blue-Green Cutover Runs
             <stop offset="0%" stop-color="${ink}" />
             <stop offset="100%" stop-color="${lightInk}" />
           </linearGradient>
-          <!-- Universal Diagram Arrowhead Markers -->
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
             <polygon points="0 0, 10 3.5, 0 7" fill="${accent}" />
           </marker>
@@ -1293,39 +1632,134 @@ How Modern Blue-Green Cutover Runs
       `;
     }
 
+    function renderCanvasMotif(w, h, ink, surface, accent) {
+      const motif = state.brand.canvasMotif || "dots";
+      const baseRect = `<rect width="${w}" height="${h}" fill="${mixHex(ink, surface, 0.025)}" />`;
+      if (motif === "blueprint") {
+        return `${baseRect}<rect width="${w}" height="${h}" fill="url(#blueprintGrid)" />
+          <path d="M24,44 L24,24 L44,24 M${w-44},24 L${w-24},24 L${w-24},44 M24,${h-72} L24,${h-56} L44,${h-56} M${w-44},${h-56} L${w-24},${h-56} L${w-24},${h-72}" fill="none" stroke="${accent}" stroke-opacity="0.38" stroke-width="1.5" />`;
+      }
+      if (motif === "ruled") {
+        return `<rect width="${w}" height="${h}" fill="${surface}" /><rect width="${w}" height="${h}" fill="url(#ruledLines)" opacity="0.85" />`;
+      }
+      if (motif === "diagonal") {
+        return `${baseRect}<rect width="${w}" height="${h}" fill="url(#diagHatch)" opacity="0.32" />`;
+      }
+      if (motif === "clean") {
+        return `<rect width="${w}" height="${h}" fill="${surface}" />`;
+      }
+      return `${baseRect}<rect width="${w}" height="${h}" fill="url(#dotGrid)" opacity="0.55" />`;
+    }
+
     function extractHeroStat(headline) {
-      const m = String(headline || "").match(/(\d+(?:\.\d+)?%|\d+(?:\.\d+)?x|\d+-Stage|\d+\s+Steps?)/i);
-      return m ? m[0].toUpperCase() : null;
+      const m = String(headline || "").match(/([<>]?\s*\d[\d,]*(?:\.\d+)?\s*(?:%|psi|bar|°f|°c|x|\-stage))/i);
+      return m ? m[0].trim().toUpperCase() : null;
     }
 
     function parseMetricPercent(val) {
-      const s = String(val || "");
+      const s = String(val || "").replace(/,/g, "");
       const pct = s.match(/(\d+(?:\.\d+)?)%/);
       if (pct) return Math.min(100, Math.max(8, parseFloat(pct[1])));
       const mult = s.match(/(\d+(?:\.\d+)?)[x×]/i);
       if (mult) return Math.min(92, Math.max(35, Math.round(parseFloat(mult[1]) * 26)));
-      return 68;
+      const num = s.match(/(\d+(?:\.\d+)?)/);
+      if (num) {
+        const n = parseFloat(num[1]);
+        if (n >= 1000) return 84;
+        if (n >= 100) return 76;
+        if (n >= 10) return Math.min(82, Math.max(40, Math.round(n * 1.4)));
+        return Math.min(88, Math.max(32, Math.round(n * 15)));
+      }
+      return 72;
     }
 
     function renderInfographicMasthead(v, w, accent, surface, ink) {
       const fonts = getFonts();
+      const style = state.brand.headerStyle || "dark-executive";
+      const mutedInk = mixHex(ink, surface, 0.62);
+      const hairline = mixHex(ink, surface, 0.16);
       const titleLines = wrapLines(v.headline, 48, 2);
       const subLines = wrapLines(v.subtitle, 88, 1);
-      const mastH = titleLines.length > 1 ? 188 : 164;
-      const kickerW = Math.min(280, Math.max(120, (v.kicker || "INFOGRAPHIC").length * 8.6 + 28));
+      const kickerTxt = escapeXml((v.kicker || "INFOGRAPHIC").toUpperCase());
+      const mastH = titleLines.length > 1 ? 184 : 160;
+      const kickerW = Math.min(300, Math.max(120, kickerTxt.length * 8.4 + 28));
+
+      if (style === "editorial-ruled") {
+        // Warm Editorial Magazine Masthead (light paper top, crisp double rules)
+        return {
+          mastH: titleLines.length > 1 ? 186 : 162,
+          svg: `
+            <rect x="0" y="0" width="${w}" height="6" fill="${accent}" />
+            <line x1="56" y1="30" x2="${w - 56}" y2="30" stroke="${ink}" stroke-width="2.5" />
+            <text x="56" y="54" fill="${accent}" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="2.2">${kickerTxt}</text>
+            <text x="${w - 56}" y="54" text-anchor="end" fill="${mutedInk}" font-family="${fonts.mono}" font-size="11">FIG // EDITORIAL BRIEF</text>
+            ${titleLines.map((ln, idx) => `<text x="56" y="${96 + idx * 40}" fill="${ink}" font-family="${fonts.heading}" font-size="35" font-weight="800" letter-spacing="-0.7">${escapeXml(ln)}</text>`).join("")}
+            <text x="56" y="${96 + (titleLines.length - 1) * 40 + 28}" fill="${mutedInk}" font-family="${fonts.body}" font-size="15.5">${escapeXml(subLines[0] || "")}</text>
+            <line x1="56" y1="${titleLines.length > 1 ? 176 : 152}" x2="${w - 56}" y2="${titleLines.length > 1 ? 176 : 152}" stroke="${hairline}" stroke-width="1.2" />
+          `
+        };
+      }
+
+      if (style === "blueprint-spec") {
+        // Precision Technical Drafting Masthead with spec sheet grid frame
+        const bh = titleLines.length > 1 ? 182 : 158;
+        return {
+          mastH: bh,
+          svg: `
+            <rect x="56" y="24" width="${w - 112}" height="${bh - 34}" rx="4" fill="${surface}" stroke="${ink}" stroke-width="1.6" />
+            <rect x="56" y="24" width="${w - 112}" height="32" fill="${ink}" />
+            <text x="74" y="45" fill="#FFFFFF" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.6">TECHNICAL SPEC // ${kickerTxt}</text>
+            <rect x="${w - 220}" y="24" width="164" height="32" fill="${accent}" />
+            <text x="${w - 138}" y="45" text-anchor="middle" fill="#FFFFFF" font-family="${fonts.mono}" font-size="11" font-weight="700" letter-spacing="1.2">VERIFIED DATA</text>
+            ${titleLines.map((ln, idx) => `<text x="76" y="${94 + idx * 38}" fill="${ink}" font-family="${fonts.heading}" font-size="32" font-weight="800" letter-spacing="-0.6">${escapeXml(ln)}</text>`).join("")}
+            <text x="76" y="${94 + (titleLines.length - 1) * 38 + 26}" fill="${mutedInk}" font-family="${fonts.body}" font-size="14.5">${escapeXml(subLines[0] || "")}</text>
+          `
+        };
+      }
+
+      if (style === "swiss-split") {
+        // Bold Asymmetric Color Spine + Clean Swiss Light Header
+        const sh = titleLines.length > 1 ? 184 : 160;
+        return {
+          mastH: sh,
+          svg: `
+            <rect x="0" y="0" width="14" height="${sh}" fill="${accent}" />
+            <rect x="56" y="34" width="44" height="4" fill="${accent}" />
+            <text x="112" y="40" fill="${accent}" font-family="${fonts.mono}" font-size="12" font-weight="700" letter-spacing="2">${kickerTxt}</text>
+            ${titleLines.map((ln, idx) => `<text x="56" y="${90 + idx * 42}" fill="${ink}" font-family="${fonts.heading}" font-size="36" font-weight="800" letter-spacing="-1">${escapeXml(ln)}</text>`).join("")}
+            <text x="56" y="${90 + (titleLines.length - 1) * 42 + 28}" fill="${mutedInk}" font-family="${fonts.body}" font-size="15.5">${escapeXml(subLines[0] || "")}</text>
+            <line x1="56" y1="${sh - 10}" x2="${w - 56}" y2="${sh - 10}" stroke="${hairline}" stroke-width="1.2" />
+          `
+        };
+      }
+
+      if (style === "minimal-floating") {
+        // Airy Minimalist Floating Header
+        const mh = titleLines.length > 1 ? 180 : 156;
+        return {
+          mastH: mh,
+          svg: `
+            <rect x="56" y="30" width="${kickerW}" height="24" rx="12" fill="${mixHex(accent, surface, 0.12)}" stroke="${accent}" stroke-opacity="0.35" />
+            <text x="${56 + kickerW / 2}" y="46" text-anchor="middle" fill="${accent}" font-family="${fonts.mono}" font-size="11" font-weight="700" letter-spacing="1.4">${kickerTxt}</text>
+            ${titleLines.map((ln, idx) => `<text x="56" y="${92 + idx * 40}" fill="${ink}" font-family="${fonts.heading}" font-size="34" font-weight="800" letter-spacing="-0.8">${escapeXml(ln)}</text>`).join("")}
+            <text x="56" y="${92 + (titleLines.length - 1) * 40 + 28}" fill="${mutedInk}" font-family="${fonts.body}" font-size="15.5">${escapeXml(subLines[0] || "")}</text>
+          `
+        };
+      }
+
+      // Default: dark-executive
       return {
         mastH,
         svg: `
           <rect x="0" y="0" width="${w}" height="${mastH}" fill="url(#inkGrad)" />
           <rect x="0" y="0" width="${w}" height="${mastH}" fill="url(#darkDotGrid)" />
           <rect x="0" y="0" width="${w}" height="6" fill="${accent}" />
-          <!-- Architectural geometric accent on right of masthead -->
           <circle cx="${w - 86}" cy="${mastH / 2}" r="96" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5" />
           <circle cx="${w - 86}" cy="${mastH / 2}" r="58" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6" />
           <rect x="56" y="34" width="${kickerW}" height="26" rx="4" fill="${accent}" />
-          <text x="70" y="51" fill="#FFFFFF" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.6">${escapeXml((v.kicker || "INFOGRAPHIC").toUpperCase())}</text>
-          ${titleLines.map((ln, idx) => `<text x="56" y="${98 + idx * 40}" fill="#FFFFFF" font-family="${fonts.heading}" font-size="33" font-weight="700" letter-spacing="-0.6">${escapeXml(ln)}</text>`).join("")}
-          <text x="56" y="${98 + (titleLines.length - 1) * 40 + 30}" fill="#CBD5E1" font-family="${fonts.body}" font-size="15.5" font-weight="400">${escapeXml(subLines[0] || "")}</text>
+          <text x="70" y="51" fill="#FFFFFF" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.6">${kickerTxt}</text>
+          ${titleLines.map((ln, idx) => `<text x="56" y="${96 + idx * 40}" fill="#FFFFFF" font-family="${fonts.heading}" font-size="33" font-weight="700" letter-spacing="-0.6">${escapeXml(ln)}</text>`).join("")}
+          <text x="56" y="${96 + (titleLines.length - 1) * 40 + 30}" fill="#CBD5E1" font-family="${fonts.body}" font-size="15.5" font-weight="400">${escapeXml(subLines[0] || "")}</text>
         `
       };
     }
@@ -1880,6 +2314,45 @@ How Modern Blue-Green Cutover Runs
         </svg>`;
       }
 
+      if (v.layout === "spec-datasheet") {
+        // Technical Engineering Spec Sheet: Crisp rows + badge callout + rating indicator bars
+        const topY = mast.mastH + 26;
+        const sheetH = h - topY - 76;
+        const rowsList = items.slice(0, 4);
+        const rowH = Math.min(115, (sheetH - 44) / Math.max(1, rowsList.length));
+        const softTint = mixHex(accent, surface, 0.08);
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+          ${commonDefs(accent, surface, ink)}
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
+          ${mast.svg}
+          <g filter="url(#cardShadow)">
+            <rect x="56" y="${topY}" width="${w - 112}" height="${sheetH}" rx="10" fill="${surface}" stroke="${hairline}" stroke-width="1.4" />
+            <rect x="56" y="${topY}" width="${w - 112}" height="40" rx="10" fill="${mixHex(ink, surface, 0.08)}" />
+            <text x="82" y="${topY + 25}" fill="${mutedInk}" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">PARAMETER / METRIC</text>
+            <text x="410" y="${topY + 25}" fill="${mutedInk}" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">NOMINAL RATING</text>
+            <text x="640" y="${topY + 25}" fill="${mutedInk}" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">OPERATING CONTEXT</text>
+            ${rowsList.map((item, idx) => {
+              const y = topY + 42 + idx * rowH;
+              const pct = parseMetricPercent(item.value);
+              const valSize = getGaugeFontSize(item.value, 28);
+              const ico = getSmartIcon(`${item.label} ${item.detail}`, idx);
+              const dLines = wrapLines(item.detail, 54, 2);
+              return `
+                ${idx > 0 ? `<line x1="76" y1="${y}" x2="${w - 76}" y2="${y}" stroke="${hairline}" stroke-width="1" />` : ""}
+                <rect x="82" y="${y + rowH / 2 - 18}" width="36" height="36" rx="8" fill="${softTint}" stroke="${accent}" stroke-opacity="0.3" />
+                ${svgIcon(ico, 91, y + rowH / 2 - 9, 18, accent, 2)}
+                <text x="132" y="${y + rowH / 2 + 5}" fill="${ink}" font-family="${fonts.heading}" font-size="16.5" font-weight="700">${escapeXml(wrapLines((item.label || "Metric").toUpperCase(), 22, 1)[0])}</text>
+                <text x="410" y="${y + rowH / 2 - 2}" fill="${accent}" font-family="${fonts.mono}" font-size="${valSize}" font-weight="800">${escapeXml(item.value)}</text>
+                <rect x="410" y="${y + rowH / 2 + 10}" width="170" height="6" rx="3" fill="${mixHex(ink, surface, 0.08)}" />
+                <rect x="410" y="${y + rowH / 2 + 10}" width="${Math.max(18, Math.round(1.7 * pct))}" height="6" rx="3" fill="${idx === 0 ? accent : ink}" />
+                ${dLines.map((ln, li) => `<text x="640" y="${y + rowH / 2 - (dLines.length > 1 ? 4 : -5) + li * 19}" fill="${mutedInk}" font-family="${fonts.body}" font-size="13.5">${escapeXml(ln)}</text>`).join("")}
+              `;
+            }).join("")}
+          </g>
+          ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
+        </svg>`;
+      }
+
       // Default: kpi-strip -> Count-Aware Symmetrical Data Gauge Infographic Cards
       const count = Math.max(1, Math.min(3, items.length));
       let padX, gap, cardW;
@@ -1930,8 +2403,7 @@ How Modern Blue-Green Cutover Runs
 
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
         ${commonDefs(accent, surface, ink)}
-        <rect width="${w}" height="${h}" fill="${mixHex(ink, surface, 0.025)}" />
-        <rect width="${w}" height="${h}" fill="url(#dotGrid)" opacity="0.5" />
+        ${renderCanvasMotif(w, h, ink, surface, accent)}
         ${mast.svg}
         ${colsSvg}
         ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
@@ -2279,13 +2751,44 @@ How Modern Blue-Green Cutover Runs
       const softTint = mixHex(accent, surface, 0.09);
       const items = (v.items || []).slice(0, 4);
 
+      if (v.layout === "vertical-evolution") {
+        const mast = renderInfographicMasthead(v, w, accent, surface, ink);
+        const topY = mast.mastH + 26;
+        const rowH = (h - topY - 78) / Math.max(1, items.length);
+        const railX = 166;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+          ${commonDefs(accent, surface, ink)}
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
+          ${mast.svg}
+          <line x1="${railX}" y1="${topY + 26}" x2="${railX}" y2="${topY + (items.length - 1) * rowH + 44}" stroke="${accent}" stroke-width="4" />
+          ${items.map((item, idx) => {
+            const y = topY + idx * rowH;
+            const cy = y + Math.round(rowH * 0.45);
+            const dLines = wrapLines(item.desc, 78, 2);
+            const isLast = idx === items.length - 1;
+            return `
+              <rect x="56" y="${cy - 18}" width="92" height="36" rx="6" fill="${isLast ? accent : ink}" />
+              <text x="102" y="${cy + 5}" text-anchor="middle" fill="#FFFFFF" font-family="${fonts.mono}" font-size="13" font-weight="700">${escapeXml(item.date)}</text>
+              <circle cx="${railX}" cy="${cy}" r="11" fill="${isLast ? accent : surface}" stroke="${isLast ? accent : ink}" stroke-width="4" />
+              <line x1="${railX + 11}" y1="${cy}" x2="${railX + 42}" y2="${cy}" stroke="${hairline}" stroke-width="2" />
+              <g filter="url(#softShadow)">
+                <rect x="${railX + 42}" y="${y + 4}" width="${w - railX - 98}" height="${rowH - 12}" rx="10" fill="${isLast ? softTint : surface}" stroke="${isLast ? accent : hairline}" stroke-width="1.3" />
+                <text x="${railX + 66}" y="${y + 32}" fill="${ink}" font-family="${fonts.heading}" font-size="17" font-weight="700">${escapeXml(item.title)}</text>
+                ${dLines.map((ln, li) => `<text x="${railX + 66}" y="${y + 56 + li * 19}" fill="${mutedInk}" font-family="${fonts.body}" font-size="13.5">${escapeXml(ln)}</text>`).join("")}
+              </g>
+            `;
+          }).join("")}
+          ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
+        </svg>`;
+      }
+
       if (v.layout === "editorial-chronology") {
-        // Stepped Diagonal Chronology (light editorial canvas — completely different feel from dark masthead!)
+        // Stepped Diagonal Chronology (light editorial canvas)
         const topY = 176;
         const stepH = 104;
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
           ${commonDefs(accent, surface, ink)}
-          <rect width="${w}" height="${h}" fill="${surface}" />
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
           <rect x="0" y="0" width="12" height="${h}" fill="${accent}" />
           <text x="64" y="64" fill="${accent}" font-family="${fonts.mono}" font-size="12.5" font-weight="700" letter-spacing="1.8">${escapeXml(v.kicker)}</text>
           <text x="64" y="108" fill="${ink}" font-family="${fonts.heading}" font-size="35" font-weight="800" letter-spacing="-0.8">${escapeXml(wrapLines(v.headline, 50, 1)[0])}</text>
@@ -2310,22 +2813,16 @@ How Modern Blue-Green Cutover Runs
       }
 
       // Default: milestone-track -> Light architectural horizontal timeline with bold year pills & alternating cards
-      const trackY = 394;
+      const mast = renderInfographicMasthead(v, w, accent, surface, ink);
+      const trackY = mast.mastH + 225;
       const startX = 148, endX = w - 148;
       const count = Math.max(1, items.length);
       const stepX = count > 1 ? (endX - startX) / (count - 1) : 0;
 
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
         ${commonDefs(accent, surface, ink)}
-        <rect width="${w}" height="${h}" fill="${surface}" />
-        <rect width="${w}" height="${h}" fill="url(#dotGrid)" opacity="0.55" />
-        <rect x="0" y="0" width="${w}" height="6" fill="${accent}" />
-        <!-- Crisp Light Editorial Masthead (no heavy dark block) -->
-        <rect x="64" y="44" width="12" height="12" rx="2" fill="${accent}" />
-        <text x="86" y="55" fill="${accent}" font-family="${fonts.mono}" font-size="12.5" font-weight="700" letter-spacing="1.8">${escapeXml(v.kicker)}</text>
-        <text x="64" y="102" fill="${ink}" font-family="${fonts.heading}" font-size="36" font-weight="800" letter-spacing="-0.8">${escapeXml(wrapLines(v.headline, 48, 1)[0])}</text>
-        <text x="64" y="132" fill="${mutedInk}" font-family="${fonts.body}" font-size="15.5">${escapeXml(wrapLines(v.subtitle, 84, 1)[0])}</text>
-        <line x1="64" y1="156" x2="${w - 64}" y2="156" stroke="${hairline}" stroke-width="1.2" />
+        ${renderCanvasMotif(w, h, ink, surface, accent)}
+        ${mast.svg}
 
         <!-- Horizontal Milestone Rail -->
         <line x1="72" y1="${trackY}" x2="${w - 72}" y2="${trackY}" stroke="${hairline}" stroke-width="6" stroke-linecap="round" />
@@ -2333,9 +2830,9 @@ How Modern Blue-Green Cutover Runs
         ${items.map((item, idx) => {
           const cx = startX + idx * stepX;
           const isTop = idx % 2 === 0;
-          const cardW = 290, cardH = 148;
+          const cardW = 284, cardH = 146;
           const cardX = Math.max(48, Math.min(w - cardW - 48, cx - cardW / 2));
-          const cardY = isTop ? trackY - 196 : trackY + 48;
+          const cardY = isTop ? trackY - 190 : trackY + 46;
           const tLines = wrapLines(item.title, 26, 2);
           const dLines = wrapLines(item.desc, 34, 3);
           const isLast = idx === items.length - 1;
@@ -2362,31 +2859,56 @@ How Modern Blue-Green Cutover Runs
       const hairline = mixHex(ink, surface, 0.14);
       const softTint = mixHex(accent, surface, 0.07);
       const items = (v.items || []).slice(0, 4);
-      const pillarIcons = ["compass", "layers", "shield", "chart"];
+      const mast = renderInfographicMasthead(v, w, accent, surface, ink);
 
-      if (v.layout === "editorial-quadrant") {
-        // Warm Magazine 2x2 Framework Grid with centered editorial masthead & serif-friendly styling
-        const cardW = 524, cardH = 182, gapX = 24, gapY = 22;
-        const startX = 64, startY = 212;
+      if (v.layout === "pyramid-layers") {
+        const topY = mast.mastH + 26;
+        const count = Math.max(1, items.length);
+        const layerH = Math.min(92, (h - topY - 82 - (count - 1) * 14) / count);
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
           ${commonDefs(accent, surface, ink)}
-          <rect width="${w}" height="${h}" fill="${surface}" />
-          <rect x="64" y="42" width="${w - 128}" height="3" fill="${ink}" />
-          <text x="${w / 2}" y="78" text-anchor="middle" fill="${accent}" font-family="${fonts.mono}" font-size="12" font-weight="700" letter-spacing="2.2">${escapeXml(v.kicker)}</text>
-          <text x="${w / 2}" y="126" text-anchor="middle" fill="${ink}" font-family="${fonts.heading}" font-size="37" font-weight="700" letter-spacing="-0.6">${escapeXml(wrapLines(v.headline, 46, 1)[0])}</text>
-          <text x="${w / 2}" y="158" text-anchor="middle" fill="${mutedInk}" font-family="${fonts.body}" font-size="15.5">${escapeXml(wrapLines(v.subtitle, 80, 1)[0])}</text>
-          <line x1="64" y1="184" x2="${w - 64}" y2="184" stroke="${hairline}" stroke-width="1" />
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
+          ${mast.svg}
+          ${items.map((item, idx) => {
+            const tierW = 540 + (idx / Math.max(1, count - 1)) * 520;
+            const x = (w - tierW) / 2;
+            const y = topY + idx * (layerH + 14);
+            const fill = idx === 0 ? accent : (idx === count - 1 ? ink : surface);
+            const isDark = idx === 0 || idx === count - 1;
+            const txtColor = isDark ? "#FFFFFF" : ink;
+            const subColor = isDark ? "rgba(255,255,255,0.85)" : mutedInk;
+            return `
+              <g filter="url(#cardShadow)">
+                <rect x="${x}" y="${y}" width="${tierW}" height="${layerH}" rx="10" fill="${fill}" stroke="${isDark ? 'none' : accent}" stroke-width="1.5" />
+                <text x="${x + 26}" y="${y + 34}" fill="${txtColor}" font-family="${fonts.mono}" font-size="11.5" font-weight="700" letter-spacing="1.4">TIER ${escapeXml(item.num || String(idx+1).padStart(2,'0'))} · ${escapeXml(wrapLines(item.title, 34, 1)[0].toUpperCase())}</text>
+                <text x="${x + 26}" y="${y + 62}" fill="${subColor}" font-family="${fonts.body}" font-size="14">${escapeXml(wrapLines(item.desc, Math.round(tierW / 8.5), 1)[0])}</text>
+              </g>
+            `;
+          }).join("")}
+          ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
+        </svg>`;
+      }
+
+      if (v.layout === "editorial-quadrant") {
+        // Warm Magazine 2x2 Framework Grid
+        const cardW = 524, cardH = 182, gapX = 24, gapY = 22;
+        const startX = 64, startY = mast.mastH + 28;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+          ${commonDefs(accent, surface, ink)}
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
+          ${mast.svg}
           ${items.map((item, idx) => {
             const col = idx % 2, row = Math.floor(idx / 2);
             const x = startX + col * (cardW + gapX);
             const y = startY + row * (cardH + gapY);
             const tLines = wrapLines(item.title, 30, 1);
             const dLines = wrapLines(item.desc, 48, 3);
+            const ico = getSmartIcon(`${item.title} ${item.desc}`, idx);
             return `
               <g filter="url(#softShadow)">
                 <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="10" fill="${idx === 0 ? softTint : surface}" stroke="${idx === 0 ? accent : hairline}" stroke-width="1.3" />
                 <circle cx="${x + 38}" cy="${y + 42}" r="20" fill="${idx === 0 ? accent : ink}" />
-                ${svgIcon(pillarIcons[idx % pillarIcons.length], x + 28, y + 32, 20, "#FFFFFF", 1.9)}
+                ${svgIcon(ico, x + 28, y + 32, 20, "#FFFFFF", 1.9)}
                 <text x="${x + 72}" y="${y + 36}" fill="${accent}" font-family="${fonts.mono}" font-size="11" font-weight="700" letter-spacing="1.4">PILLAR ${escapeXml(item.num)}</text>
                 <text x="${x + 72}" y="${y + 60}" fill="${ink}" font-family="${fonts.heading}" font-size="20" font-weight="700">${escapeXml(tLines[0])}</text>
                 ${dLines.map((ln, li) => `<text x="${x + 24}" y="${y + 104 + li * 22}" fill="${mutedInk}" font-family="${fonts.body}" font-size="14">${escapeXml(ln)}</text>`).join("")}
@@ -2397,32 +2919,28 @@ How Modern Blue-Green Cutover Runs
         </svg>`;
       }
 
-      // Default: architectural-pillars -> Tall Pedestal Columns under an architectural pediment roof
+      // Default: architectural-pillars -> Pedestal Columns
       const count = Math.max(1, items.length);
       const padX = 56, gap = 20;
       const colW = (w - padX * 2 - gap * (count - 1)) / count;
-      const topY = 204, colH = 388;
+      const topY = mast.mastH + 28;
+      const colH = h - topY - 76;
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
         ${commonDefs(accent, surface, ink)}
-        <rect width="${w}" height="${h}" fill="${mixHex(ink, surface, 0.03)}" />
-        <!-- Pediment Roof Bar -->
-        <rect x="56" y="42" width="${w - 112}" height="136" rx="10" fill="url(#inkGrad)" />
-        <rect x="56" y="42" width="${w - 112}" height="6" rx="2" fill="${accent}" />
-        <text x="88" y="84" fill="${accent}" font-family="${fonts.mono}" font-size="12" font-weight="700" letter-spacing="2">${escapeXml(v.kicker)}</text>
-        <text x="88" y="128" fill="#FFFFFF" font-family="${fonts.heading}" font-size="34" font-weight="700">${escapeXml(wrapLines(v.headline, 48, 1)[0])}</text>
-        <text x="88" y="156" fill="#CBD5E1" font-family="${fonts.body}" font-size="15">${escapeXml(wrapLines(v.subtitle, 84, 1)[0])}</text>
-        <!-- Vertical Pillars -->
+        ${renderCanvasMotif(w, h, ink, surface, accent)}
+        ${mast.svg}
         ${items.map((item, idx) => {
           const x = padX + idx * (colW + gap);
           const tLines = wrapLines(item.title, 19, 2);
           const dLines = wrapLines(item.desc, 25, 6);
           const topFill = idx % 2 === 0 ? accent : ink;
+          const ico = getSmartIcon(`${item.title} ${item.desc}`, idx);
           return `
             <g filter="url(#cardShadow)">
               <rect x="${x}" y="${topY}" width="${colW}" height="${colH}" rx="10" fill="${surface}" stroke="${hairline}" stroke-width="1.2" />
               <rect x="${x}" y="${topY}" width="${colW}" height="74" rx="10" fill="${topFill}" />
               <rect x="${x}" y="${topY + 54}" width="${colW}" height="20" fill="${topFill}" />
-              ${svgIcon(pillarIcons[idx % pillarIcons.length], x + 22, topY + 25, 24, "#FFFFFF", 2)}
+              ${svgIcon(ico, x + 22, topY + 25, 24, "#FFFFFF", 2)}
               <text x="${x + colW - 22}" y="${topY + 45}" text-anchor="end" fill="rgba(255,255,255,0.85)" font-family="${fonts.mono}" font-size="20" font-weight="800">${escapeXml(item.num)}</text>
               ${tLines.map((ln, li) => `<text x="${x + 22}" y="${topY + 114 + li * 25}" fill="${ink}" font-family="${fonts.heading}" font-size="19" font-weight="700">${escapeXml(ln)}</text>`).join("")}
               <line x1="${x + 22}" y1="${topY + 114 + tLines.length * 25 + 6}" x2="${x + 62}" y2="${topY + 114 + tLines.length * 25 + 6}" stroke="${topFill}" stroke-width="3" />
@@ -2443,7 +2961,7 @@ How Modern Blue-Green Cutover Runs
       const qLines = wrapLines(v.headline, 40, 4);
 
       if (v.layout === "dark-thesis") {
-        // Executive Statement Card: Full-bleed deep ink with oversized editorial quotation mark & crisp gold/accent framing
+        // Executive Statement Card: Full-bleed deep ink with oversized editorial quotation mark & crisp accent framing
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
           ${commonDefs(accent, surface, ink)}
           <rect width="${w}" height="${h}" fill="url(#inkGrad)" />
@@ -2459,15 +2977,13 @@ How Modern Blue-Green Cutover Runs
         </svg>`;
       }
 
-      // Default: magazine-quote -> Asymmetric Print Magazine Pull-Quote (warm surface + bold accent sidebar)
+      // Default: magazine-quote -> Asymmetric Print Magazine Pull-Quote
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
         ${commonDefs(accent, surface, ink)}
         <rect width="${w}" height="${h}" fill="${surface}" />
-        <!-- Bold Left Accent Column -->
         <rect x="0" y="0" width="144" height="${h}" fill="url(#accentGrad)" />
         <text x="72" y="198" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="Georgia, serif" font-size="168" font-weight="700">“</text>
         <rect x="46" y="${h - 108}" width="52" height="3" fill="rgba(255,255,255,0.6)" />
-        <!-- Editorial Content Area -->
         <text x="206" y="96" fill="${accent}" font-family="${fonts.mono}" font-size="12.5" font-weight="700" letter-spacing="2">${escapeXml(v.kicker)}</text>
         ${qLines.map((ln, i) => `<text x="206" y="${168 + i * 54}" fill="${ink}" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="700" letter-spacing="-0.5">${escapeXml(ln)}</text>`).join("")}
         <line x1="206" y1="${h - 118}" x2="${w - 72}" y2="${h - 118}" stroke="${hairline}" stroke-width="1.2" />
@@ -2477,7 +2993,8 @@ How Modern Blue-Green Cutover Runs
     }
 
     function renderCustomSvg(v) {
-      const w = 1200, h = 720;
+      const dims = TYPE_META[v.type]?.dims || { w: 1200, h: 720 };
+      const w = dims.w, h = dims.h;
       const { accent, surface, ink } = state.brand;
       const fonts = getFonts();
       const safeFont = (f) => String(f).replace(/'/g, "");
@@ -2485,11 +3002,30 @@ How Modern Blue-Green Cutover Runs
       const hairline = mixHex(ink, surface, 0.14);
       const softTint = mixHex(accent, surface, 0.10);
       const mast = renderInfographicMasthead(v, w, accent, surface, ink);
-      const yShift = Math.max(0, Math.min(28, mast.mastH - 160));
 
-      let bodyStr = String(v.svgBody || "");
-      bodyStr = bodyStr.replace(/^```(?:xml|svg)?\s*/i, "").replace(/\s*```$/i, "");
-      bodyStr = bodyStr.replace(/<\/?svg[^>]*>/gi, "");
+      // If this is a standalone raster image card inserted from Image Studio
+      if (v.imageDataUrl) {
+        const frameY = mast.mastH + 22;
+        const frameH = h - frameY - 74;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+          ${commonDefs(accent, surface, ink)}
+          ${renderCanvasMotif(w, h, ink, surface, accent)}
+          ${mast.svg}
+          <defs>
+            <clipPath id="customImgClip">
+              <rect x="64" y="${frameY}" width="${w - 128}" height="${frameH}" rx="10" />
+            </clipPath>
+          </defs>
+          <g filter="url(#cardShadow)">
+            <rect x="64" y="${frameY}" width="${w - 128}" height="${frameH}" rx="10" fill="${ink}" stroke="${hairline}" stroke-width="1.5" />
+            <image href="${v.imageDataUrl}" x="64" y="${frameY}" width="${w - 128}" height="${frameH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#customImgClip)" />
+          </g>
+          ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
+        </svg>`;
+      }
+
+      const rawSvg = v.layout === "ai-custom" && v.customSvgOverride ? v.customSvgOverride : (v.svgBody || "");
+      const bodyStr = sanitizeInnerSvgXml(rawSvg);
 
       const themedBody = bodyStr
         .replace(/\{\{ACCENT\}\}/gi, accent)
@@ -2502,10 +3038,10 @@ How Modern Blue-Green Cutover Runs
         .replace(/\{\{FONT_BODY\}\}/gi, safeFont(fonts.body))
         .replace(/\{\{FONT_MONO\}\}/gi, safeFont(fonts.mono));
 
+      const yShift = Math.max(0, Math.min(24, mast.mastH - 165));
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
         ${commonDefs(accent, surface, ink)}
-        <rect width="${w}" height="${h}" fill="${mixHex(ink, surface, 0.025)}" />
-        <rect width="${w}" height="${h}" fill="url(#dotGrid)" opacity="0.5" />
+        ${renderCanvasMotif(w, h, ink, surface, accent)}
         ${mast.svg}
         <g transform="translate(0, ${yShift})">${themedBody}</g>
         ${renderFooterSvg(w, h, ink, mutedInk, hairline, accent)}
@@ -2514,6 +3050,9 @@ How Modern Blue-Green Cutover Runs
 
     function renderVisualSvg(visual) {
       if (!visual) return "";
+      if (visual.layout === "ai-custom" && visual.customSvgOverride) {
+        return renderCustomSvg(visual);
+      }
       if (visual.type === "banner") return renderBannerSvg(visual);
       if (visual.type === "process") return renderProcessSvg(visual);
       if (visual.type === "stats") return renderStatsSvg(visual);
@@ -2673,33 +3212,48 @@ How Modern Blue-Green Cutover Runs
         return;
       }
 
+      const subtitleEl = document.getElementById("opportunities-subtitle");
+      if (subtitleEl) {
+        subtitleEl.textContent = state.visuals.length
+          ? `${state.analysisMode === "gemini" ? "Content-adaptive AI pack" : "Instant visual pack"} · ${state.visuals.length} tailored visual(s) detected`
+          : "All relevant visual types & bespoke diagrams tailored to your article";
+      }
+
       list.innerHTML = state.visuals.map(v => {
-        const meta = TYPE_META[v.type];
-        const layouts = LAYOUT_OPTIONS[v.type] || [];
+        const meta = TYPE_META[v.type] || TYPE_META.custom;
+        const baseLayouts = LAYOUT_OPTIONS[v.type] || [];
+        const layouts = (v.customSvgOverride && !baseLayouts.some(l => l.id === "ai-custom"))
+          ? [...baseLayouts, { id: "ai-custom", label: "✨ AI Custom" }]
+          : baseLayouts;
         return `
           <div class="p-4 transition-colors ${v.enabled ? 'bg-white' : 'bg-slate-50/70 opacity-65'}">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex items-start gap-3">
-                <input type="checkbox" data-toggle-id="${v.id}" ${v.enabled ? "checked" : ""} class="opp-toggle mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 cursor-pointer" />
-                <div>
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <input type="checkbox" data-toggle-id="${v.id}" ${v.enabled ? "checked" : ""} class="opp-toggle mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 cursor-pointer shrink-0" />
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center flex-wrap gap-1.5">
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200/80">
                       ${meta.label}
                     </span>
-                    <span class="text-[11px] text-slate-400">· ${escapeXml(v.placement)}</span>
+                    <span class="text-[11px] text-slate-400">· ${escapeXml(v.placement || "Inline Section")}</span>
                   </div>
                   <h3 class="text-sm font-semibold text-slate-900 mt-1.5 leading-snug">${escapeXml(v.headline)}</h3>
-                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeXml(v.rationale)}</p>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeXml(v.rationale || "")}</p>
                   <div class="flex flex-wrap items-center gap-2 mt-2.5">
-                    <select data-layout-id="${v.id}" class="opp-layout-select px-2 py-1 text-[11px] font-medium border border-slate-200 rounded-md bg-white text-slate-700">
-                      ${layouts.map(l => `<option value="${l.id}" ${l.id === v.layout ? "selected" : ""}>Layout: ${l.label}</option>`).join("")}
-                    </select>
+                    ${v.imageDataUrl ? `
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Generated Raster Card</span>
+                    ` : layouts.length ? `
+                      <select data-layout-id="${v.id}" class="opp-layout-select px-2 py-1 text-[11px] font-medium border border-slate-200 rounded-md bg-white text-slate-700">
+                        ${layouts.map(l => `<option value="${l.id}" ${l.id === v.layout ? "selected" : ""}>Layout: ${l.label}</option>`).join("")}
+                      </select>
+                    ` : ""}
                     <button type="button" data-preview-id="${v.id}" class="opp-preview-btn text-[11px] font-medium text-slate-700 hover:text-slate-900 underline underline-offset-2">
                       Preview in Studio
                     </button>
                   </div>
                 </div>
               </div>
+              ${state.visuals.length > 1 ? `<button type="button" data-remove-id="${v.id}" title="Remove visual" class="opp-remove-btn text-slate-400 hover:text-red-600 text-sm px-1.5 py-0.5 rounded hover:bg-red-50 leading-none shrink-0">×</button>` : ""}
             </div>
           </div>
         `;
@@ -2737,6 +3291,17 @@ How Modern Blue-Green Cutover Runs
             state.galleryMode = false;
             switchTab("studio");
           }
+        });
+      });
+      list.querySelectorAll(".opp-remove-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const id = e.target.getAttribute("data-remove-id");
+          state.visuals = state.visuals.filter(x => x.id !== id);
+          if (state.activeVisualId === id) {
+            state.activeVisualId = state.visuals[0] ? state.visuals[0].id : null;
+          }
+          renderOpportunitiesList();
+          renderStudio();
         });
       });
     }
@@ -2794,6 +3359,20 @@ How Modern Blue-Green Cutover Runs
       syncBrandInputs();
     }
 
+    function syncGeneratedPreviewCard() {
+      const card = document.getElementById("generated-art-preview-card");
+      const thumb = document.getElementById("generated-art-thumb");
+      const cap = document.getElementById("generated-art-caption");
+      if (!card || !thumb || !cap) return;
+      if (state.lastGeneratedAsset && state.lastGeneratedAsset.pngDataUrl) {
+        card.classList.remove("hidden");
+        thumb.src = state.lastGeneratedAsset.pngDataUrl;
+        cap.textContent = state.lastGeneratedAsset.caption || "Generated bespoke image ready for download or banner.";
+      } else {
+        card.classList.add("hidden");
+      }
+    }
+
     function syncBrandInputs() {
       document.getElementById("color-accent").value = state.brand.accent;
       document.getElementById("hex-accent").value = state.brand.accent.toUpperCase();
@@ -2802,6 +3381,11 @@ How Modern Blue-Green Cutover Runs
       document.getElementById("color-ink").value = state.brand.ink;
       document.getElementById("hex-ink").value = state.brand.ink.toUpperCase();
       document.getElementById("font-pairing-select").value = state.brand.fontPairing;
+      const hsSel = document.getElementById("header-style-select");
+      if (hsSel) hsSel.value = state.brand.headerStyle || "dark-executive";
+      const cmSel = document.getElementById("canvas-motif-select");
+      if (cmSel) cmSel.value = state.brand.canvasMotif || "dots";
+
       document.getElementById("toggle-show-brand").checked = state.brand.showBrandFooter;
       document.getElementById("brand-name-input").value = state.brand.brandName;
       document.getElementById("brand-url-input").value = state.brand.brandUrl;
@@ -2810,30 +3394,28 @@ How Modern Blue-Green Cutover Runs
       const badgeEl = document.getElementById("auto-topic-badge");
       const reasonEl = document.getElementById("auto-topic-reason");
       if (badgeEl) {
-        badgeEl.textContent = state.brand.customPhotoDataUrl ? "Custom Upload" : `Auto: ${topic.label}`;
+        badgeEl.textContent = state.brand.customPhotoDataUrl ? "Custom Art" : (topic.label || "Auto");
       }
       if (reasonEl) {
         reasonEl.textContent = state.brand.customPhotoDataUrl
-          ? (state.brand.customPhotoDataUrl.startsWith("data:image/svg+xml")
-            ? "Using generated content-matched editorial graphic."
-            : "Using your uploaded custom banner image.")
+          ? (state.lastGeneratedAsset?.caption || "Using generated/selected editorial visual.")
           : (topic.hits && topic.hits.length
-            ? `Auto-selected from keywords: ${topic.hits.slice(0, 3).join(", ")}.`
-            : "Default clean editorial desk photography.");
+            ? `Topic keywords: ${topic.hits.slice(0, 3).join(", ")}.`
+            : "Generate subject artwork or search stock photography below.");
       }
       const promptInput = document.getElementById("custom-backdrop-prompt");
       if (promptInput && !promptInput.dataset.userEdited) {
-        promptInput.value = (topic.query || state.articleTitle || "industrial engineering").slice(0, 80);
+        promptInput.value = (topic.imagePrompt || topic.query || state.articleTitle || "editorial engineering").slice(0, 120);
       }
 
       document.querySelectorAll(".photo-choice-btn").forEach(btn => {
         const key = btn.getAttribute("data-photo");
         const isSelected = !state.brand.customPhotoDataUrl && key === state.brand.bannerPhoto;
-        const spanCls = key === "desk" ? "col-span-2 " : "";
         btn.className = isSelected
-          ? `photo-choice-btn ${spanCls}px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-900 bg-slate-900 text-white`
-          : `photo-choice-btn ${spanCls}px-2 py-1.5 rounded-md text-[11px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50`;
+          ? `photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-900 bg-slate-900 text-white`
+          : `photo-choice-btn px-2 py-1 rounded text-[10px] font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50`;
       });
+      syncGeneratedPreviewCard();
     }
 
     function renderInlineCopyEditor(visual) {
@@ -2843,7 +3425,7 @@ How Modern Blue-Green Cutover Runs
         return;
       }
 
-      const maxItemsMap = { stats: 3, process: 4, timeline: 4, pillars: 4, checklist: 6 };
+      const maxItemsMap = { stats: 4, process: 5, timeline: 5, pillars: 4, checklist: 6 };
       let extraFields = "";
       if (visual.type === "process" || visual.type === "stats" || visual.type === "checklist" || visual.type === "timeline" || visual.type === "pillars") {
         const items = visual.items || [];
@@ -2908,7 +3490,7 @@ How Modern Blue-Green Cutover Runs
         `;
       } else if (visual.type === "comparison") {
         const rows = visual.rows || [];
-        const canAddRow = rows.length < 4;
+        const canAddRow = rows.length < 5;
         const canRemoveRow = rows.length > 1;
         extraFields = `
           <div class="pt-2 border-t border-slate-100 space-y-2.5">
@@ -2923,7 +3505,7 @@ How Modern Blue-Green Cutover Runs
               </div>
             </div>
             <div class="flex items-center justify-between">
-              <span class="block text-xs font-medium text-slate-700">Comparison Rows (${rows.length}/4)</span>
+              <span class="block text-xs font-medium text-slate-700">Comparison Rows (${rows.length}/5)</span>
               ${canAddRow ? `<button type="button" id="btn-add-row" class="text-[11px] font-semibold text-blue-700 hover:text-blue-800 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 transition-colors">+ Add Row</button>` : ""}
             </div>
             <div class="space-y-2">
@@ -2938,19 +3520,28 @@ How Modern Blue-Green Cutover Runs
             </div>
           </div>
         `;
-      } else if (visual.type === "custom") {
+      } else if (visual.type === "custom" && !visual.imageDataUrl) {
         extraFields = `
           <div class="pt-2 border-t border-slate-100 space-y-2">
-            <label class="block text-[11px] font-medium text-slate-600">AI Diagram Concept / Prompt</label>
+            <label class="block text-[11px] font-medium text-slate-600">AI Diagram Concept / Custom Design Direction</label>
             <div class="flex flex-wrap gap-2">
-              <input type="text" data-top-field="diagramConcept" value="${escapeXml(visual.diagramConcept || "")}" class="copy-top-input flex-1 min-w-[200px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg" placeholder="e.g. 2x2 priority matrix, continuous flywheel, hub-and-spoke..." />
-              <button type="button" id="btn-regen-diagram" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center gap-1.5">
+              <input type="text" data-top-field="diagramConcept" value="${escapeXml(visual.diagramConcept || "")}" class="copy-top-input flex-1 min-w-[200px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg" placeholder="e.g. 2x2 priority matrix, continuous flywheel, pressure operating curve..." />
+              <button type="button" id="btn-regen-diagram" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5">
                 <span>Regenerate AI Diagram</span>
               </button>
             </div>
           </div>
         `;
       }
+
+      const aiDirectionBox = (visual.type !== "banner" && !visual.imageDataUrl) ? `
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          <input id="custom-layout-direction" type="text" value="${escapeXml(visual.designInstruction || "")}" class="flex-1 min-w-[220px] px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50/70" placeholder="Custom layout direction (e.g. radial hub, pyramid, asymmetric spec sheet)..." />
+          <button type="button" id="btn-apply-ai-redesign-copy" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors shrink-0">
+            ✨ Redesign Layout with AI
+          </button>
+        </div>
+      ` : "";
 
       mount.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2968,7 +3559,17 @@ How Modern Blue-Green Cutover Runs
           <input type="text" data-top-field="subtitle" value="${escapeXml(visual.subtitle)}" class="copy-top-input w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-700" />
         </div>
         ${extraFields}
+        ${aiDirectionBox}
       `;
+
+      const inlineRedesignBtn = document.getElementById("btn-apply-ai-redesign-copy");
+      if (inlineRedesignBtn) {
+        inlineRedesignBtn.addEventListener("click", () => {
+          const dirInput = document.getElementById("custom-layout-direction");
+          visual.designInstruction = dirInput ? dirInput.value.trim() : "";
+          triggerAiRedesign(visual, visual.designInstruction);
+        });
+      }
 
       mount.querySelectorAll(".copy-top-input").forEach(inp => {
         inp.addEventListener("input", (e) => {
@@ -3055,7 +3656,7 @@ How Modern Blue-Green Cutover Runs
           try {
             const resp = await fetch("/api/generate-diagram", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: getApiHeaders({ "Content-Type": "application/json" }),
               body: JSON.stringify({
                 title: state.articleTitle,
                 body: state.articleBody,
@@ -3068,6 +3669,9 @@ How Modern Blue-Green Cutover Runs
               return;
             }
             Object.assign(visual, data.diagram);
+            visual.customSvgOverride = null;
+            visual.imageDataUrl = null;
+            visual.layout = data.diagram.layout || "freeform";
             renderOpportunitiesList();
             renderStudio();
             showToast("Generated bespoke AI diagram");
@@ -3081,10 +3685,85 @@ How Modern Blue-Green Cutover Runs
       }
     }
 
+    async function triggerAiRedesign(visual, instructionText = "") {
+      if (!visual) return;
+      if (visual.imageDataUrl) {
+        showToast("Use Art & Image Studio on the left to regenerate raster artwork cards.");
+        return;
+      }
+
+      const stageBtn = document.getElementById("btn-ai-redesign");
+      const copyBtn = document.getElementById("btn-apply-ai-redesign-copy");
+      const origStageHtml = stageBtn ? stageBtn.innerHTML : "";
+      const origCopyText = copyBtn ? copyBtn.textContent : "";
+
+      if (stageBtn) {
+        stageBtn.disabled = true;
+        stageBtn.textContent = "Redesigning...";
+      }
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.textContent = "Designing layout...";
+      }
+
+      try {
+        const resp = await fetch("/api/redesign-visual", {
+          method: "POST",
+          headers: getApiHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            visual,
+            articleTitle: state.articleTitle,
+            articleBody: state.articleBody,
+            instruction: instructionText || visual.designInstruction || ""
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.customSvgOverride) {
+          showToast(data.error || "Could not create custom AI layout");
+          if (resp.status === 400 && !getStoredApiKeys().geminiKey) {
+            openKeysModal();
+          }
+          return;
+        }
+        visual.customSvgOverride = data.customSvgOverride;
+        visual.layout = "ai-custom";
+        if (instructionText) visual.designInstruction = instructionText;
+        renderOpportunitiesList();
+        renderStudio();
+        showToast(`✨ Applied "${data.designConcept || "AI Custom Layout"}"`);
+      } catch {
+        showToast("Server unavailable for AI layout synthesis");
+      } finally {
+        if (stageBtn) {
+          stageBtn.disabled = false;
+          stageBtn.innerHTML = origStageHtml;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        if (copyBtn) {
+          copyBtn.disabled = false;
+          copyBtn.textContent = origCopyText || "✨ Redesign Layout with AI";
+        }
+      }
+    }
+
     function refreshActiveSvgOnly() {
       const active = getActiveVisual();
       if (!active) return;
       document.getElementById("svg-preview-mount").innerHTML = renderVisualSvg(active);
+    }
+
+    function formatVisualTabLabel(v, countByType, seenByType) {
+      if (v.imageDataUrl) return "🖼 Image Card";
+      const meta = TYPE_META[v.type] || TYPE_META.custom;
+      if (v.type === "custom" && v.diagramConcept) {
+        const c = String(v.diagramConcept).trim();
+        return `✨ ${c.slice(0, 18)}${c.length > 18 ? "…" : ""}`;
+      }
+      if ((countByType[v.type] || 0) > 1) {
+        const idx = (seenByType[v.type] = (seenByType[v.type] || 0) + 1);
+        return `${meta.label} #${idx}`;
+      }
+      return meta.label;
     }
 
     function renderStudio() {
@@ -3092,20 +3771,35 @@ How Modern Blue-Green Cutover Runs
       const active = getActiveVisual();
       if (active) state.activeVisualId = active.id;
 
+      // Always keep Art & Image Studio accessible on the sidebar
+      const photoControls = document.getElementById("banner-photo-controls");
+      if (photoControls) photoControls.style.display = "block";
+      syncGeneratedPreviewCard();
+
       // Render studio visual tabs
       const tabsMount = document.getElementById("studio-visual-tabs");
       if (!enabled.length) {
-        tabsMount.innerHTML = `<span class="text-xs text-slate-500 px-2">No visuals selected — enable at least one in Article &amp; Ideas.</span>`;
-        document.getElementById("svg-preview-mount").innerHTML = "";
+        tabsMount.innerHTML = `<span class="text-xs text-slate-500 px-2">No visuals selected — enable one in Article &amp; Ideas or click "+ Studio Card" on the left after generating an image.</span>`;
+        document.getElementById("svg-preview-mount").innerHTML = `
+          <div class="text-center py-12 px-6 text-slate-500">
+            <p class="text-sm font-medium text-slate-700">Studio Canvas Empty</p>
+            <p class="text-xs mt-1">Analyze an article to generate infographics, or use Art &amp; Image Studio on the left to generate a standalone image card.</p>
+          </div>
+        `;
         document.getElementById("inline-copy-editor").innerHTML = "";
         return;
       }
 
+      const countByType = {};
+      enabled.forEach(v => { countByType[v.type] = (countByType[v.type] || 0) + 1; });
+      const seenByType = {};
+
       tabsMount.innerHTML = enabled.map(v => {
         const isCurrent = !state.galleryMode && active && v.id === active.id;
+        const tabLabel = formatVisualTabLabel(v, countByType, seenByType);
         return `
           <button type="button" data-vis-tab="${v.id}" class="vis-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${isCurrent ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-            ${TYPE_META[v.type].label}
+            ${escapeXml(tabLabel)}
           </button>
         `;
       }).join("");
@@ -3126,11 +3820,12 @@ How Modern Blue-Green Cutover Runs
       if (state.galleryMode) {
         singleView.classList.add("hidden");
         galleryView.classList.remove("hidden");
+        const gSeen = {};
         galleryView.innerHTML = enabled.map(v => `
           <div class="gallery-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div class="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-800">${TYPE_META[v.type].label}</span>
-              <div class="flex items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-800 truncate">${escapeXml(formatVisualTabLabel(v, countByType, gSeen))}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-gal-edit="${v.id}" class="gal-edit-btn px-2 py-1 rounded text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Edit</button>
                 <button type="button" data-gal-png="${v.id}" class="gal-png-btn px-2 py-1 rounded text-[11px] font-medium bg-slate-900 text-white hover:bg-slate-800">PNG</button>
               </div>
@@ -3161,30 +3856,39 @@ How Modern Blue-Green Cutover Runs
       galleryView.classList.add("hidden");
 
       if (!active) return;
-      const meta = TYPE_META[active.type];
-      document.getElementById("active-visual-type-badge").textContent = meta.label;
-      document.getElementById("active-visual-placement").textContent = active.placement;
+      const meta = TYPE_META[active.type] || TYPE_META.custom;
+      document.getElementById("active-visual-type-badge").textContent = active.imageDataUrl ? "Generated Asset Card" : meta.label;
+      document.getElementById("active-visual-placement").textContent = active.placement || "";
       document.getElementById("active-dimensions-label").textContent = `${meta.dims.w} × ${meta.dims.h} px`;
 
-      // Show banner photo selector only when editing banner
-      document.getElementById("banner-photo-controls").style.display = active.type === "banner" ? "block" : "none";
+      const aiRedesignBtn = document.getElementById("btn-ai-redesign");
+      if (aiRedesignBtn) {
+        aiRedesignBtn.style.display = active.imageDataUrl ? "none" : "flex";
+      }
 
       // Layout variant switcher
-      const layouts = LAYOUT_OPTIONS[active.type] || [];
       const pillsMount = document.getElementById("layout-variant-pills");
-      pillsMount.innerHTML = layouts.map(l => `
-        <button type="button" data-variant="${l.id}" class="variant-pill-btn px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${active.layout === l.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
-          ${l.label}
-        </button>
-      `).join("");
+      if (active.imageDataUrl) {
+        pillsMount.innerHTML = `<span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-emerald-700 shadow-sm">Standalone Image Frame</span>`;
+      } else {
+        const baseLayouts = LAYOUT_OPTIONS[active.type] || [];
+        const layouts = (active.customSvgOverride && !baseLayouts.some(l => l.id === "ai-custom"))
+          ? [...baseLayouts, { id: "ai-custom", label: "✨ AI Custom" }]
+          : baseLayouts;
+        pillsMount.innerHTML = layouts.map(l => `
+          <button type="button" data-variant="${l.id}" class="variant-pill-btn px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${active.layout === l.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+            ${l.label}
+          </button>
+        `).join("");
 
-      pillsMount.querySelectorAll(".variant-pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          active.layout = btn.getAttribute("data-variant");
-          renderStudio();
-          renderOpportunitiesList();
+        pillsMount.querySelectorAll(".variant-pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            active.layout = btn.getAttribute("data-variant");
+            renderStudio();
+            renderOpportunitiesList();
+          });
         });
-      });
+      }
 
       document.getElementById("svg-preview-mount").innerHTML = renderVisualSvg(active);
       renderInlineCopyEditor(active);
@@ -3226,6 +3930,8 @@ How Modern Blue-Green Cutover Runs
       document.getElementById("article-title-input").value = sample.title;
       document.getElementById("article-category-input").value = sample.category;
       document.getElementById("article-body-input").value = sample.body;
+      const promptField = document.getElementById("custom-backdrop-prompt");
+      if (promptField) delete promptField.dataset.userEdited;
       updateWordCount();
 
       document.querySelectorAll(".sample-btn").forEach(btn => {
@@ -3238,45 +3944,207 @@ How Modern Blue-Green Cutover Runs
       runAnalysis(false, useLocalOnly);
     }
 
+    function renderLivePhotoGrid(photos) {
+      const mount = document.getElementById("live-photo-results");
+      if (!mount) return;
+      if (!photos || !photos.length) {
+        mount.classList.add("hidden");
+        mount.innerHTML = "";
+        return;
+      }
+      mount.classList.remove("hidden");
+      mount.innerHTML = photos.map((p) => `
+        <button type="button" data-full-url="${escapeXml(p.full)}" data-thumb-url="${escapeXml(p.thumb)}" data-credit="${escapeXml(p.credit || "")}" title="Photo by ${escapeXml(p.credit)} (${escapeXml(p.source || "")})" class="live-photo-thumb rounded overflow-hidden border border-slate-200 hover:border-slate-900 aspect-video bg-slate-100">
+          <img src="${escapeXml(p.thumb)}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+      mount.querySelectorAll(".live-photo-thumb").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const urls = [btn.getAttribute("data-full-url"), btn.getAttribute("data-thumb-url")].filter(Boolean);
+          const credit = btn.getAttribute("data-credit") || "";
+          selectRemotePhoto(urls, credit);
+        });
+      });
+    }
+
     async function fetchLivePhotos(query, autoSelectFirst = false) {
       const mount = document.getElementById("live-photo-results");
-      if (!query) return;
+      if (!query) return null;
       try {
-        const resp = await fetch(`/api/photos?query=${encodeURIComponent(query)}`);
-        const data = await resp.json();
-        if (!data.photos || !data.photos.length) {
-          mount.classList.add("hidden");
-          return;
-        }
-        mount.classList.remove("hidden");
-        mount.innerHTML = data.photos.map((p) => `
-          <button type="button" data-full-url="${escapeXml(p.full)}" title="Photo by ${escapeXml(p.credit)} (${p.source})" class="live-photo-thumb rounded overflow-hidden border border-slate-200 hover:border-slate-900 aspect-video bg-slate-100">
-            <img src="${escapeXml(p.thumb)}" alt="" class="w-full h-full object-cover" />
-          </button>
-        `).join("");
-        mount.querySelectorAll(".live-photo-thumb").forEach(btn => {
-          btn.addEventListener("click", () => selectRemotePhoto(btn.getAttribute("data-full-url")));
+        const resp = await fetch(`/api/photos?query=${encodeURIComponent(query)}`, {
+          headers: getApiHeaders()
         });
-        if (autoSelectFirst && data.photos[0]) {
-          selectRemotePhoto(data.photos[0].full);
+        const data = await resp.json();
+        if (!resp.ok || !data.photos || !data.photos.length) {
+          if (mount) mount.classList.add("hidden");
+          return null;
         }
+        renderLivePhotoGrid(data.photos);
+        if (autoSelectFirst && data.photos[0]) {
+          const candidates = data.photos.slice(0, 4).flatMap(p => [p.full, p.thumb]).filter(Boolean);
+          await selectRemotePhoto(candidates, data.photos[0].credit || data.provider);
+        }
+        return data;
       } catch (e) {
         console.warn("Photo search unavailable:", e);
+        return null;
       }
     }
 
-    async function selectRemotePhoto(url) {
+    async function selectRemotePhoto(urlOrUrls, creditLabel = "") {
+      const candidates = Array.from(new Set(
+        (Array.isArray(urlOrUrls) ? urlOrUrls : [urlOrUrls]).filter(Boolean)
+      ));
+      for (const candidate of candidates) {
+        try {
+          const resp = await fetch(`/api/photo-proxy?url=${encodeURIComponent(candidate)}`, {
+            headers: getApiHeaders()
+          });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          if (data.dataUrl && data.dataUrl.startsWith("data:image/")) {
+            state.brand.customPhotoDataUrl = data.dataUrl;
+            const promptVal = document.getElementById("custom-backdrop-prompt")?.value?.trim() || state.articleTitle || "Editorial Photo";
+            state.lastGeneratedAsset = {
+              pngDataUrl: data.dataUrl,
+              svgText: null,
+              caption: creditLabel ? `Stock photo (${creditLabel})` : "Real editorial photograph ready to download or insert",
+              prompt: promptVal,
+              style: "photo"
+            };
+            syncGeneratedPreviewCard();
+            syncBrandInputs();
+            renderStudio();
+            showToast("Applied real editorial photograph");
+            return true;
+          }
+        } catch {
+          // Try next photo candidate
+        }
+      }
+      showToast("Could not download external photo — try another thumbnail or AI Illustration");
+      return false;
+    }
+
+    async function generateBackdropAsset() {
+      const promptField = document.getElementById("custom-backdrop-prompt");
+      const promptVal = (promptField ? promptField.value.trim() : "") || state.articleTitle || "Modern technology editorial art";
+      const styleSelect = document.getElementById("backdrop-style-select");
+      const styleVal = styleSelect ? styleSelect.value : "editorial-illustration";
+      const btn = document.getElementById("btn-generate-backdrop");
+      const btnSpan = btn ? btn.querySelector("span") : null;
+      const origLabel = btnSpan ? btnSpan.textContent : "Generate Image";
+
+      if (btn) btn.disabled = true;
+      if (btnSpan) btnSpan.textContent = styleVal === "photo" ? "Searching Photos..." : "Generating Art...";
+
       try {
-        const resp = await fetch(`/api/photo-proxy?url=${encodeURIComponent(url)}`);
+        const resp = await fetch("/api/generate-image", {
+          method: "POST",
+          headers: getApiHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            prompt: promptVal,
+            style: styleVal,
+            title: state.articleTitle,
+            category: state.articleCategory,
+            accent: state.brand.accent,
+            surface: state.brand.surface,
+            ink: state.brand.ink
+          })
+        });
         const data = await resp.json();
-        if (data.dataUrl) {
+
+        // 1. Clean Stock Photos (from photo-search or photo-fallback)
+        if (resp.ok && data.kind === "photos" && Array.isArray(data.photos) && data.photos.length) {
+          renderLivePhotoGrid(data.photos);
+          const candidates = data.photos.slice(0, 4).flatMap(p => [p.full, p.thumb]).filter(Boolean);
+          const applied = await selectRemotePhoto(candidates, data.photos[0].credit || data.provider);
+          if (applied) {
+            if (data.notice) showToast(data.notice);
+            return;
+          }
+          // If every external CDN blocked hotlinking, only fall through to local vector for non-"photo" strict search
+          if (styleVal === "photo") {
+            showToast("Found photo thumbnails above, but remote CDNs blocked proxy fetch — try clicking a thumbnail or choose AI Illustration.");
+            return;
+          }
+        }
+
+        if (styleVal === "photo" && !resp.ok) {
+          showToast(data.error || "No clean photographs found — try simpler keywords or AI Illustration");
+          return;
+        }
+
+        // 2. Native Raster Image from Gemini Image model
+        if (resp.ok && data.kind === "raster" && data.dataUrl && data.dataUrl.startsWith("data:image/")) {
           state.brand.customPhotoDataUrl = data.dataUrl;
+          state.lastGeneratedAsset = {
+            pngDataUrl: data.dataUrl,
+            svgText: null,
+            caption: data.caption || `Generated image for "${promptVal.slice(0, 45)}"`,
+            prompt: promptVal,
+            style: styleVal
+          };
+          syncGeneratedPreviewCard();
           syncBrandInputs();
           renderStudio();
-          showToast("Applied editorial photo from stock library");
+          showToast(data.caption || "Generated AI raster image");
+          return;
         }
+
+        // 3. Gemini Custom Subject Vector Artwork -> Rasterized to crisp 1200x630 PNG
+        let svgToRasterize = (resp.ok && data.kind === "svg" && data.svg) ? data.svg : null;
+        let captionText = data.caption || `${styleVal.replace("-", " ")}: "${promptVal.slice(0, 45)}"`;
+
+        if (!svgToRasterize) {
+          svgToRasterize = buildLocalVectorSceneSvg(promptVal, styleVal);
+          captionText = data.notice || `Topic artwork generated for "${promptVal.slice(0, 45)}"`;
+        }
+
+        let pngDataUrl;
+        try {
+          pngDataUrl = await svgStringToPngDataUrl(svgToRasterize, 1200, 630);
+        } catch {
+          const safeFallbackSvg = buildLocalVectorSceneSvg(promptVal, styleVal);
+          pngDataUrl = await svgStringToPngDataUrl(safeFallbackSvg, 1200, 630);
+          svgToRasterize = safeFallbackSvg;
+        }
+
+        state.brand.customPhotoDataUrl = pngDataUrl;
+        state.lastGeneratedAsset = {
+          pngDataUrl,
+          svgText: svgToRasterize,
+          caption: captionText,
+          prompt: promptVal,
+          style: styleVal
+        };
+        syncGeneratedPreviewCard();
+        syncBrandInputs();
+        renderStudio();
+        showToast(data.kind === "svg" ? `🎨 ${captionText}` : captionText);
       } catch (e) {
-        showToast("Could not load remote photo");
+        // Offline / server down resilient generation using deterministic scene rasterization
+        try {
+          const fallbackSvg = buildLocalVectorSceneSvg(promptVal, styleVal);
+          const pngDataUrl = await svgStringToPngDataUrl(fallbackSvg, 1200, 630);
+          state.brand.customPhotoDataUrl = pngDataUrl;
+          state.lastGeneratedAsset = {
+            pngDataUrl,
+            svgText: fallbackSvg,
+            caption: `Generated topic scene for "${promptVal.slice(0, 45)}"`,
+            prompt: promptVal,
+            style: styleVal
+          };
+          syncGeneratedPreviewCard();
+          syncBrandInputs();
+          renderStudio();
+          showToast("Generated topic illustration locally");
+        } catch {
+          showToast("Could not generate image — try shorter prompt text");
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnSpan) btnSpan.textContent = origLabel;
       }
     }
 
@@ -3295,19 +4163,61 @@ How Modern Blue-Green Cutover Runs
     }
 
     async function checkServerStatus() {
+      const el = document.getElementById("api-status-text");
+      const headerPill = document.getElementById("header-ai-status-pill");
+      const modalStatus = document.getElementById("modal-gemini-server-status");
       try {
-        const resp = await fetch("/api/status");
+        const resp = await fetch("/api/status", { headers: getApiHeaders() });
         const st = await resp.json();
-        const el = document.getElementById("api-status-text");
-        if (el) {
-          const aiTxt = st.geminiEnabled ? "Gemini AI Active" : "Local Analyzer";
-          const photoTxt = st.unsplashEnabled ? "Unsplash" : (st.pexelsEnabled ? "Pexels" : "Built-in Photos");
-          el.textContent = `${aiTxt} · ${photoTxt}`;
+        state.serverStatus = st;
+        const aiTxt = st.geminiEnabled ? "Gemini AI Active" : "Local Analyzer";
+        const photoTxt = st.unsplashEnabled ? "Unsplash" : (st.pexelsEnabled ? "Pexels" : "Openverse CC Photos");
+        if (el) el.textContent = `${aiTxt} · ${photoTxt}`;
+        if (headerPill) {
+          if (st.geminiEnabled) {
+            headerPill.textContent = "AI Connected";
+            headerPill.className = "px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700";
+          } else {
+            headerPill.textContent = "API Keys";
+            headerPill.className = "px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800";
+          }
+        }
+        if (modalStatus) {
+          modalStatus.textContent = st.geminiEnabled
+            ? "Connected (Active via server .env or browser key)"
+            : "Not configured — Local analyzer & Openverse CC Photos active; add Gemini key above for AI artwork & unrestricted layouts";
+          modalStatus.className = st.geminiEnabled ? "font-semibold text-emerald-700" : "font-semibold text-amber-700";
         }
       } catch {
-        const el = document.getElementById("api-status-text");
         if (el) el.textContent = "Offline Mode";
+        if (headerPill) {
+          headerPill.textContent = "Keys";
+          headerPill.className = "px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600";
+        }
+        if (modalStatus) {
+          modalStatus.textContent = "Offline / static mode";
+          modalStatus.className = "font-semibold text-slate-600";
+        }
       }
+    }
+
+    function openKeysModal() {
+      const modal = document.getElementById("keys-modal");
+      if (!modal) return;
+      const k = getStoredApiKeys();
+      const gEl = document.getElementById("input-gemini-key");
+      const uEl = document.getElementById("input-unsplash-key");
+      const pEl = document.getElementById("input-pexels-key");
+      if (gEl) gEl.value = k.geminiKey;
+      if (uEl) uEl.value = k.unsplashKey;
+      if (pEl) pEl.value = k.pexelsKey;
+      checkServerStatus();
+      modal.classList.remove("hidden");
+    }
+
+    function closeKeysModal() {
+      const modal = document.getElementById("keys-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     let currentAnalyzeController = null;
@@ -3323,6 +4233,8 @@ How Modern Blue-Green Cutover Runs
       state.articleTitle = document.getElementById("article-title-input").value;
       state.articleCategory = document.getElementById("article-category-input").value;
       state.articleBody = document.getElementById("article-body-input").value;
+      const focusEl = document.getElementById("analysis-focus-input");
+      const focusInstruction = focusEl ? focusEl.value.trim() : "";
 
       if (!state.articleTitle.trim() && !state.articleBody.trim()) {
         showToast("Please paste an article draft or choose a sample first");
@@ -3332,7 +4244,7 @@ How Modern Blue-Green Cutover Runs
       const btn = document.getElementById("btn-analyze");
       const btnSpan = btn ? btn.querySelector("span") : null;
       const origBtnText = btnSpan ? btnSpan.textContent : "";
-      
+
       const oppList = document.getElementById("opportunities-list");
       let scanBanner = null;
 
@@ -3346,23 +4258,25 @@ How Modern Blue-Green Cutover Runs
         scanBanner = document.createElement("div");
         scanBanner.id = "ai-scan-banner";
         scanBanner.className = "p-3 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between text-xs text-indigo-900";
-        scanBanner.innerHTML = `<span class="flex items-center gap-2 font-medium"><svg class="animate-spin w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" class="opacity-75"></path></svg> Scanning article structure &amp; crafting bespoke AI visuals...</span>`;
+        scanBanner.innerHTML = `<span class="flex items-center gap-2 font-medium"><svg class="animate-spin w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" class="opacity-75"></path></svg> Deep-scanning article facts &amp; crafting content-adaptive visual pack...</span>`;
         oppList.prepend(scanBanner);
       }
 
       let usedGemini = false;
+      let adaptiveThemeName = "";
       if (!useLocalOnly) {
         const controller = new AbortController();
         currentAnalyzeController = controller;
         try {
           const resp = await fetch("/api/analyze", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: getApiHeaders({ "Content-Type": "application/json" }),
             signal: controller.signal,
             body: JSON.stringify({
               title: state.articleTitle,
               category: state.articleCategory,
-              body: state.articleBody
+              body: state.articleBody,
+              focusInstruction
             })
           });
           const data = await resp.json();
@@ -3371,9 +4285,13 @@ How Modern Blue-Green Cutover Runs
             usedGemini = true;
             state.analysisMode = "gemini";
             state.visuals = data.visuals;
-            state.detectedTopic = data.topic || { key: "desk", label: "Editorial", query: state.articleTitle, hits: [] };
             const localTopic = detectArticleTopic(state.articleTitle, state.articleCategory, state.articleBody);
+            state.detectedTopic = data.topic || { label: "Editorial", query: state.articleTitle, hits: [] };
             state.detectedTopic.key = localTopic.key;
+            if (data.designSystem) {
+              applyDesignSystem(data.designSystem);
+              adaptiveThemeName = data.designSystem.themeName || "";
+            }
           }
         } catch (e) {
           if (e && e.name === "AbortError") return;
@@ -3393,27 +4311,100 @@ How Modern Blue-Green Cutover Runs
 
       if (!usedGemini) {
         state.analysisMode = "local";
-        state.visuals = analyzeArticle(state.articleTitle, state.articleCategory, state.articleBody);
+        state.visuals = analyzeArticle(state.articleTitle, state.articleCategory, state.articleBody, focusInstruction);
       }
 
       state.brand.customPhotoDataUrl = null;
+      state.lastGeneratedAsset = null;
+      syncGeneratedPreviewCard();
       state.brand.bannerPhoto = state.detectedTopic ? state.detectedTopic.key : "desk";
       state.activeVisualId = state.visuals[0] ? state.visuals[0].id : null;
-      const qInput = document.getElementById("live-photo-query");
-      if (qInput && state.detectedTopic && state.detectedTopic.query) {
-        qInput.value = state.detectedTopic.query;
-      }
-      syncBrandInputs();
+
+      renderBrandControls();
       renderOpportunitiesList();
       renderStudio();
 
       if (state.detectedTopic && state.detectedTopic.query) {
-        fetchLivePhotos(state.detectedTopic.query, usedGemini);
+        const autoPickPhoto = usedGemini && state.detectedTopic.key === "desk";
+        fetchLivePhotos(state.detectedTopic.query, autoPickPhoto);
       }
 
       if (showFeedback) {
-        showToast(`${usedGemini ? "✨ Gemini AI" : "⚡ Local"} · Found ${state.visuals.length} visuals for "${state.detectedTopic.label}"`);
+        const modeTag = usedGemini ? `✨ Gemini AI (${adaptiveThemeName || state.detectedTopic.label})` : `⚡ Instant (${state.detectedTopic.label})`;
+        showToast(`${modeTag} · Generated ${state.visuals.length} visual(s)`);
       }
+    }
+
+    async function handleAddCustomVisual() {
+      const inp = document.getElementById("add-custom-visual-input");
+      const concept = inp ? inp.value.trim() : "";
+      if (!concept) {
+        showToast("Describe what custom visual you want to add first");
+        if (inp) inp.focus();
+        return;
+      }
+
+      const btn = document.getElementById("btn-add-custom-visual");
+      const origText = btn ? btn.textContent : "+ Add Visual";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Creating...";
+      }
+
+      const title = state.articleTitle || concept;
+      const body = state.articleBody || concept;
+      let newVisual = null;
+
+      try {
+        const resp = await fetch("/api/generate-diagram", {
+          method: "POST",
+          headers: getApiHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ title, body, concept })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.diagram) {
+          newVisual = {
+            ...data.diagram,
+            id: "vis-custom-" + Date.now(),
+            type: "custom",
+            enabled: true,
+            diagramConcept: concept
+          };
+        }
+      } catch {
+        // Fallback to local structured custom visual below
+      }
+
+      if (!newVisual) {
+        newVisual = {
+          id: "vis-custom-" + Date.now(),
+          type: "pillars",
+          enabled: true,
+          layout: "editorial-quadrant",
+          placement: "Custom Added Visual",
+          rationale: `Added by user request: "${concept}"`,
+          kicker: (state.articleCategory || "BESPOKE FRAMEWORK").toUpperCase(),
+          headline: concept.length > 52 ? concept.slice(0, 49) + "..." : concept,
+          subtitle: state.articleTitle ? `Tailored to "${state.articleTitle.slice(0, 56)}"` : "Edit items in Studio to refine copy or click AI Custom Layout.",
+          designInstruction: concept,
+          items: [
+            { num: "01", title: "Core Concept", desc: concept.slice(0, 88) },
+            { num: "02", title: "Key Mechanism", desc: "Click AI Custom Layout in Studio with your Gemini key to auto-synthesize bespoke geometry." },
+            { num: "03", title: "Operational Impact", desc: "Customize headline, subtitle, and labels live right in the Studio editor." }
+          ]
+        };
+      }
+
+      state.visuals.push(newVisual);
+      state.activeVisualId = newVisual.id;
+      if (inp) inp.value = "";
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+      renderOpportunitiesList();
+      renderStudio();
+      showToast(`Added "${newVisual.headline.slice(0, 32)}" — click Preview in Studio to customize`);
     }
 
     // Event Wiring
@@ -3426,6 +4417,57 @@ How Modern Blue-Green Cutover Runs
       document.getElementById("tab-studio").addEventListener("click", () => switchTab("studio"));
       document.getElementById("btn-go-studio").addEventListener("click", () => switchTab("studio"));
 
+      // API Keys Modal wiring
+      const openKeysBtn = document.getElementById("btn-open-keys");
+      const sidebarKeysBtn = document.getElementById("btn-sidebar-keys");
+      if (openKeysBtn) openKeysBtn.addEventListener("click", openKeysModal);
+      if (sidebarKeysBtn) sidebarKeysBtn.addEventListener("click", openKeysModal);
+
+      const closeKeysBtn = document.getElementById("btn-close-keys");
+      const cancelKeysBtn = document.getElementById("btn-cancel-keys");
+      const keysModalEl = document.getElementById("keys-modal");
+      if (closeKeysBtn) closeKeysBtn.addEventListener("click", closeKeysModal);
+      if (cancelKeysBtn) cancelKeysBtn.addEventListener("click", closeKeysModal);
+      if (keysModalEl) {
+        keysModalEl.addEventListener("click", (e) => {
+          if (e.target === keysModalEl) closeKeysModal();
+        });
+      }
+
+      const saveKeysBtn = document.getElementById("btn-save-keys");
+      if (saveKeysBtn) {
+        saveKeysBtn.addEventListener("click", async () => {
+          const g = document.getElementById("input-gemini-key")?.value?.trim() || "";
+          const u = document.getElementById("input-unsplash-key")?.value?.trim() || "";
+          const p = document.getElementById("input-pexels-key")?.value?.trim() || "";
+          try {
+            if (g) localStorage.setItem("ef_gemini_key", g); else localStorage.removeItem("ef_gemini_key");
+            if (u) localStorage.setItem("ef_unsplash_key", u); else localStorage.removeItem("ef_unsplash_key");
+            if (p) localStorage.setItem("ef_pexels_key", p); else localStorage.removeItem("ef_pexels_key");
+          } catch {}
+          closeKeysModal();
+          await checkServerStatus();
+          showToast(g ? "Saved API keys in browser — Gemini AI unlocked!" : "Saved browser API settings");
+        });
+      }
+
+      const clearKeysBtn = document.getElementById("btn-clear-keys");
+      if (clearKeysBtn) {
+        clearKeysBtn.addEventListener("click", async () => {
+          try {
+            localStorage.removeItem("ef_gemini_key");
+            localStorage.removeItem("ef_unsplash_key");
+            localStorage.removeItem("ef_pexels_key");
+          } catch {}
+          ["input-gemini-key", "input-unsplash-key", "input-pexels-key"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          });
+          await checkServerStatus();
+          showToast("Cleared browser-stored API keys");
+        });
+      }
+
       document.querySelectorAll(".sample-btn").forEach(btn => {
         btn.addEventListener("click", () => loadSample(btn.getAttribute("data-sample"), true));
       });
@@ -3435,12 +4477,21 @@ How Modern Blue-Green Cutover Runs
         document.getElementById("article-title-input").value = "";
         document.getElementById("article-category-input").value = "";
         document.getElementById("article-body-input").value = "";
+        const focusEl = document.getElementById("analysis-focus-input");
+        if (focusEl) focusEl.value = "";
+        const promptField = document.getElementById("custom-backdrop-prompt");
+        if (promptField) {
+          promptField.value = "";
+          delete promptField.dataset.userEdited;
+        }
         state.articleTitle = "";
         state.articleCategory = "";
         state.articleBody = "";
         state.visuals = [];
         state.activeVisualId = null;
         state.activeSample = null;
+        state.lastGeneratedAsset = null;
+        syncGeneratedPreviewCard();
         document.querySelectorAll(".sample-btn").forEach(btn => {
           btn.className = "sample-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors";
         });
@@ -3450,6 +4501,18 @@ How Modern Blue-Green Cutover Runs
         showToast("Editor cleared — clean slate ready");
       });
       document.getElementById("btn-analyze").addEventListener("click", () => runAnalysis(true, false));
+
+      const addCustomBtn = document.getElementById("btn-add-custom-visual");
+      const addCustomInput = document.getElementById("add-custom-visual-input");
+      if (addCustomBtn) addCustomBtn.addEventListener("click", handleAddCustomVisual);
+      if (addCustomInput) {
+        addCustomInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleAddCustomVisual();
+          }
+        });
+      }
 
       // Color pickers + Hex inputs sync
       function bindColorPair(colorId, hexId, prop) {
@@ -3480,6 +4543,21 @@ How Modern Blue-Green Cutover Runs
         renderStudio();
       });
 
+      const hsSelect = document.getElementById("header-style-select");
+      if (hsSelect) {
+        hsSelect.addEventListener("change", (e) => {
+          state.brand.headerStyle = e.target.value;
+          renderStudio();
+        });
+      }
+      const cmSelect = document.getElementById("canvas-motif-select");
+      if (cmSelect) {
+        cmSelect.addEventListener("change", (e) => {
+          state.brand.canvasMotif = e.target.value;
+          renderStudio();
+        });
+      }
+
       document.getElementById("toggle-show-brand").addEventListener("change", (e) => {
         state.brand.showBrandFooter = e.target.checked;
         renderStudio();
@@ -3499,8 +4577,12 @@ How Modern Blue-Green Cutover Runs
         state.brand.surface = "#FFFFFF";
         state.brand.ink = "#0F172A";
         state.brand.fontPairing = "clean-sans";
+        state.brand.headerStyle = "dark-executive";
+        state.brand.canvasMotif = "dots";
         state.brand.customPhotoDataUrl = null;
         state.brand.bannerPhoto = state.detectedTopic ? state.detectedTopic.key : "desk";
+        state.lastGeneratedAsset = null;
+        syncGeneratedPreviewCard();
         renderBrandControls();
         renderStudio();
         showToast("Brand kit reset to defaults");
@@ -3510,6 +4592,8 @@ How Modern Blue-Green Cutover Runs
         btn.addEventListener("click", () => {
           state.brand.customPhotoDataUrl = null;
           state.brand.bannerPhoto = btn.getAttribute("data-photo");
+          state.lastGeneratedAsset = null;
+          syncGeneratedPreviewCard();
           syncBrandInputs();
           renderStudio();
         });
@@ -3517,32 +4601,58 @@ How Modern Blue-Green Cutover Runs
 
       const promptField = document.getElementById("custom-backdrop-prompt");
       promptField.addEventListener("input", () => { promptField.dataset.userEdited = "1"; });
-      document.getElementById("btn-generate-backdrop").addEventListener("click", async () => {
-        const promptVal = promptField.value.trim() || state.articleTitle || "Editorial Visual";
-        const styleSelect = document.getElementById("backdrop-style-select");
-        const styleVal = styleSelect ? styleSelect.value : "photo";
-        const btn = document.getElementById("btn-generate-backdrop");
+      document.getElementById("btn-generate-backdrop").addEventListener("click", generateBackdropAsset);
 
-        if (styleVal === "photo") {
-          const origText = btn.textContent;
-          btn.disabled = true;
-          btn.textContent = "Searching...";
-          try {
-            await fetchLivePhotos(promptVal, true);
-            showToast(`Found and applied photos for "${promptVal.slice(0, 32)}"`);
-          } catch (e) {
-            showToast("Could not find photos — try another keyword");
-          } finally {
-            btn.disabled = false;
-            btn.textContent = origText;
-          }
-        } else {
-          state.brand.customPhotoDataUrl = generateEditorialBackdropDataUri(promptVal, styleVal);
-          syncBrandInputs();
+      const dlGenBtn = document.getElementById("btn-download-generated-png");
+      if (dlGenBtn) {
+        dlGenBtn.addEventListener("click", () => {
+          if (!state.lastGeneratedAsset || !state.lastGeneratedAsset.pngDataUrl) return;
+          const a = document.createElement("a");
+          a.href = state.lastGeneratedAsset.pngDataUrl;
+          a.download = `generated-editorial-image.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast("Downloaded generated PNG image");
+        });
+      }
+
+      const insertGenBtn = document.getElementById("btn-insert-generated-card");
+      if (insertGenBtn) {
+        insertGenBtn.addEventListener("click", () => {
+          if (!state.lastGeneratedAsset || !state.lastGeneratedAsset.pngDataUrl) return;
+          const asset = state.lastGeneratedAsset;
+          const cardVisual = {
+            id: "vis-asset-" + Date.now(),
+            type: "custom",
+            enabled: true,
+            layout: "freeform",
+            placement: "Generated Visual Asset",
+            rationale: `Standalone generated asset: ${asset.caption || asset.prompt}`,
+            kicker: (state.articleCategory || "VISUAL ASSET").toUpperCase(),
+            headline: (asset.prompt || state.articleTitle || "Generated Visual").slice(0, 64),
+            subtitle: asset.caption || "Created in EditorialForge Art & Image Studio",
+            imageDataUrl: asset.pngDataUrl
+          };
+          state.visuals.push(cardVisual);
+          state.activeVisualId = cardVisual.id;
+          state.galleryMode = false;
+          renderOpportunitiesList();
           renderStudio();
-          showToast(`Generated bespoke "${styleVal}" banner art from your content`);
-        }
-      });
+          if (state.activeTab !== "studio") switchTab("studio");
+          showToast("Inserted generated image as an exportable Studio Card");
+        });
+      }
+
+      const aiRedesignBtn = document.getElementById("btn-ai-redesign");
+      if (aiRedesignBtn) {
+        aiRedesignBtn.addEventListener("click", () => {
+          const active = getActiveVisual();
+          const dirInput = document.getElementById("custom-layout-direction");
+          const dir = dirInput ? dirInput.value.trim() : "";
+          if (active) triggerAiRedesign(active, dir);
+        });
+      }
 
       document.getElementById("banner-photo-upload").addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
@@ -3550,6 +4660,14 @@ How Modern Blue-Green Cutover Runs
         const reader = new FileReader();
         reader.onload = () => {
           state.brand.customPhotoDataUrl = reader.result;
+          state.lastGeneratedAsset = {
+            pngDataUrl: reader.result,
+            svgText: null,
+            caption: `Uploaded photo: ${file.name}`,
+            prompt: file.name,
+            style: "upload"
+          };
+          syncGeneratedPreviewCard();
           syncBrandInputs();
           renderStudio();
           showToast("Custom banner photo loaded");
@@ -3558,16 +4676,25 @@ How Modern Blue-Green Cutover Runs
       });
 
       document.getElementById("btn-shuffle-style").addEventListener("click", () => {
-        // Rotate preset palette, typography pairing, and every visual's layout so consecutive posts look completely fresh
+        // Rotate palette, typography pairing, header architecture, canvas motif, AND every visual's layout
         const pIdx = PALETTE_PRESETS.findIndex(p => p.id === state.brand.preset);
         const nextP = PALETTE_PRESETS[(pIdx + 1) % PALETTE_PRESETS.length];
         state.brand.preset = nextP.id;
         state.brand.accent = nextP.accent;
         state.brand.surface = nextP.surface;
         state.brand.ink = nextP.ink;
+
         const fontsList = ["clean-sans", "editorial-serif", "technical-mono"];
         state.brand.fontPairing = fontsList[(fontsList.indexOf(state.brand.fontPairing) + 1) % fontsList.length];
+
+        const headerStyles = ["dark-executive", "editorial-ruled", "swiss-split", "blueprint-spec", "minimal-floating"];
+        state.brand.headerStyle = headerStyles[(headerStyles.indexOf(state.brand.headerStyle) + 1) % headerStyles.length];
+
+        const motifs = ["dots", "grid", "diagonal", "ruled", "blueprint", "clean"];
+        state.brand.canvasMotif = motifs[(motifs.indexOf(state.brand.canvasMotif) + 1) % motifs.length];
+
         state.visuals.forEach(v => {
+          if (v.imageDataUrl) return;
           const opts = LAYOUT_OPTIONS[v.type] || [];
           if (opts.length > 1) {
             const cur = opts.findIndex(o => o.id === v.layout);
@@ -3577,7 +4704,7 @@ How Modern Blue-Green Cutover Runs
         renderBrandControls();
         renderOpportunitiesList();
         renderStudio();
-        showToast(`Switched to "${nextP.name}" style & rotated layouts`);
+        showToast(`Switched to "${nextP.name}" · "${state.brand.headerStyle}" architecture`);
       });
 
       document.getElementById("btn-toggle-gallery").addEventListener("click", () => {
@@ -3613,15 +4740,6 @@ How Modern Blue-Green Cutover Runs
         showToast(`Exporting ${enabled.length} visual(s) as 2x PNG...`);
       });
 
-      const searchBtn = document.getElementById("btn-search-photos");
-      if (searchBtn) {
-        searchBtn.addEventListener("click", () => {
-          const qInput = document.getElementById("live-photo-query");
-          const q = qInput ? qInput.value.trim() : "";
-          if (q) fetchLivePhotos(q, false);
-        });
-      }
-
       document.getElementById("btn-import-url").addEventListener("click", async () => {
         const urlInput = document.getElementById("import-url-input");
         const url = urlInput.value.trim();
@@ -3635,7 +4753,7 @@ How Modern Blue-Green Cutover Runs
         try {
           const resp = await fetch("/api/import-url", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: getApiHeaders({ "Content-Type": "application/json" }),
             body: JSON.stringify({ url })
           });
           const data = await resp.json();
