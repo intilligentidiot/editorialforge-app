@@ -677,7 +677,7 @@ How Modern Blue-Green Cutover Runs
     };
 
     const PALETTE_PRESETS = [
-      { id: "cobalt", name: "Slate & Cobalt", accent: "#1D4ED8", surface: "#FFFFFF", ink: "#0F172A" },
+      { id: "cobalt", name: "Slate & Cobalt", accent: "#C91D35", surface: "#FFFFFF", ink: "#0F172A" },
       { id: "editorial", name: "Warm Editorial", accent: "#B45309", surface: "#FAF8F5", ink: "#1C1917" },
       { id: "arch", name: "Arch Steel", accent: "#0F766E", surface: "#F8FAFC", ink: "#1E293B" },
       { id: "forest", name: "Forest & Paper", accent: "#15803D", surface: "#FCFDFB", ink: "#14261C" }
@@ -771,7 +771,7 @@ How Modern Blue-Green Cutover Runs
       },
       arch: {
         preset: "cobalt",
-        accent: "#1D4ED8",
+        accent: "#C91D35",
         surface: "#FFFFFF",
         ink: "#0F172A",
         fontPairing: "clean-sans",
@@ -876,7 +876,7 @@ How Modern Blue-Green Cutover Runs
       serverStatus: { geminiEnabled: false, unsplashEnabled: false, pexelsEnabled: false },
       brand: {
         preset: "cobalt",
-        accent: "#1D4ED8",
+        accent: "#C91D35",
         surface: "#FFFFFF",
         ink: "#0F172A",
         fontPairing: "clean-sans",
@@ -965,7 +965,7 @@ How Modern Blue-Green Cutover Runs
     }
 
     function hexToRgb(hex) {
-      const h = (hex || "#1D4ED8").replace("#", "");
+      const h = (hex || "#C91D35").replace("#", "");
       const full = h.length === 3 ? h.split("").map(c => c + c).join("") : h.padEnd(6, "0");
       const num = parseInt(full, 16);
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
@@ -4325,8 +4325,7 @@ How Modern Blue-Green Cutover Runs
       renderStudio();
 
       if (state.detectedTopic && state.detectedTopic.query) {
-        const autoPickPhoto = usedGemini && state.detectedTopic.key === "desk";
-        fetchLivePhotos(state.detectedTopic.query, autoPickPhoto);
+        fetchLivePhotos(state.detectedTopic.query, true);
       }
 
       if (showFeedback) {
@@ -4573,7 +4572,7 @@ How Modern Blue-Green Cutover Runs
 
       document.getElementById("btn-reset-brand").addEventListener("click", () => {
         state.brand.preset = "cobalt";
-        state.brand.accent = "#1D4ED8";
+        state.brand.accent = "#C91D35";
         state.brand.surface = "#FFFFFF";
         state.brand.ink = "#0F172A";
         state.brand.fontPairing = "clean-sans";

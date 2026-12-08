@@ -567,7 +567,7 @@ ${body.slice(0, 18000)}`;
     const designSystem = {
       themeName: ds.themeName || parsed.topicLabel || "Content Adaptive",
       rationale: ds.rationale || "",
-      accent: normalizeHex(ds.accent, "#1D4ED8"),
+      accent: normalizeHex(ds.accent, "#C91D35"),
       surface: normalizeHex(ds.surface, "#FFFFFF"),
       ink: normalizeHex(ds.ink, "#0F172A"),
       fontPairing: VALID_FONTS.includes(ds.fontPairing) ? ds.fontPairing : "clean-sans",
@@ -620,12 +620,29 @@ app.post("/api/redesign-visual", async (req, res) => {
   };
 
   try {
-    const prompt = `You are a bespoke Swiss/editorial information designer.
+    const isBanner = visual.type === "banner";
+    const prompt = isBanner
+      ? `You are a senior editorial art director designing a **Hero Blog Banner** (1200 x 630).
+Re-imagine this Hero Banner into a fresh, publication-grade cover composition (e.g. asymmetric editorial split, bold Swiss typography cover, dark executive masthead, or minimal framed cover).
+CRITICAL: This is a HERO BANNER, NOT an infographic, NOT a flowchart, NOT a process diagram, and NOT a data chart!
+Display ONLY the banner's kicker (${visual.kicker || "EDITORIAL"}), headline ("${visual.headline}"), subtitle ("${visual.subtitle || ""}"), and tasteful geometric/editorial visual framing.
+Place ALL inner SVG elements strictly inside x: 0..1200, y: 0..575 (brand footer sits at y: 578..630).
+
+Article Context: ${articleTitle} — ${(articleBody || "").slice(0, 800)}
+${instruction ? `USER DESIGN DIRECTION: ${instruction}` : ""}
+
+STRICT SVG RULES:
+1. Output ONLY valid XML inner SVG tags (<rect>, <circle>, <ellipse>, <line>, <path>, <polygon>, <text>, <tspan>, <g>, <defs>, <linearGradient>, <radialGradient>). NO outer <svg> tag, NO <script>, NO <foreignObject>.
+2. Use double quotes on every attribute, close all tags, escape &, <, > in text.
+3. Use ONLY theme placeholder tokens for colors & typography:
+   {{ACCENT}}, {{SURFACE}}, {{INK}}, {{MUTED_INK}}, {{HAIRLINE}}, {{SOFT_TINT}}, {{FONT_HEADING}}, {{FONT_BODY}}, {{FONT_MONO}} (and #FFFFFF on dark/accent fills).
+4. Zero text overlap, generous padding, wrap headline cleanly so nothing clips.`
+      : `You are a bespoke Swiss/editorial information designer.
 Re-imagine the visual below into a completely original, NON-TEMPLATE SVG composition designed specifically around the meaning and structure of its data!
 Never copy generic rectangular card grids unless framed uniquely (e.g., try radial hub-and-spoke, asymmetric hero + micro-metrics sidebar, tiered funnel/pyramid, schematic elevation/cross-section, comparative barbell/slope chart, quadrant matrix, engineering spec sheet, or circular cycle diagram).
 
 TARGET CANVAS DIMENSIONS: ${dims.w} x ${dims.h} (masthead takes top y: 0..165, brand footer sits at y: ${dims.h - 52}..${dims.h}).
-Place ALL your designed inner SVG elements strictly inside x: 60..1140, y: 185..${dims.h - 70}.
+Place ALL your designed inner SVG elements strictly inside x: 60..1140, y: 185..${dims.h - 70}, filling the available area evenly without leaving large empty voids.
 
 VISUAL DATA TO RENDER:
 Type: ${visual.type}
@@ -907,7 +924,7 @@ app.post("/api/generate-image", async (req, res) => {
     style = "editorial-illustration",
     title = "",
     category = "",
-    accent = "#1D4ED8",
+    accent = "#C91D35",
     surface = "#FFFFFF",
     ink = "#0F172A"
   } = req.body || {};
