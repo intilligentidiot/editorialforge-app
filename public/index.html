@@ -406,6 +406,15 @@
                 <div class="flex items-center flex-wrap gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/70" id="layout-variant-pills">
                   <!-- Populated by JS -->
                 </div>
+                <select id="visual-size-select" title="Select visual output dimensions" class="px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:border-slate-300">
+                  <option value="auto">Size: Auto</option>
+                  <option value="1200x630">1200 × 630 (Banner)</option>
+                  <option value="1200x720">1200 × 720 (16:9)</option>
+                  <option value="1200x900">1200 × 900 (4:3)</option>
+                  <option value="1080x1080">1080 × 1080 (Square)</option>
+                  <option value="1080x1350">1080 × 1350 (Portrait)</option>
+                  <option value="800x1000">800 × 1000 (Vertical)</option>
+                </select>
                 <button id="btn-ai-redesign" type="button" title="Let AI invent a brand new content-matched layout specifically for this visual" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1 shadow-sm">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                   <span>AI Custom Layout</span>
@@ -3048,21 +3057,35 @@ How Modern Blue-Green Cutover Runs
       </svg>`;
     }
 
+    function getVisualDims(visual) {
+      if (visual && visual.customDims && visual.customDims.w && visual.customDims.h) {
+        return visual.customDims;
+      }
+      return (visual && TYPE_META[visual.type] && TYPE_META[visual.type].dims) || { w: 1200, h: 720 };
+    }
+
     function renderVisualSvg(visual) {
       if (!visual) return "";
+      let svg = "";
       if (visual.layout === "ai-custom" && visual.customSvgOverride) {
-        return renderCustomSvg(visual);
+        svg = renderCustomSvg(visual);
+      } else if (visual.type === "banner") svg = renderBannerSvg(visual);
+      else if (visual.type === "process") svg = renderProcessSvg(visual);
+      else if (visual.type === "stats") svg = renderStatsSvg(visual);
+      else if (visual.type === "comparison") svg = renderComparisonSvg(visual);
+      else if (visual.type === "checklist") svg = renderChecklistSvg(visual);
+      else if (visual.type === "timeline") svg = renderTimelineSvg(visual);
+      else if (visual.type === "pillars") svg = renderPillarsSvg(visual);
+      else if (visual.type === "quote") svg = renderQuoteSvg(visual);
+      else if (visual.type === "custom") svg = renderCustomSvg(visual);
+
+      if (svg && visual.customDims && visual.customDims.w && visual.customDims.h) {
+        const { w, h } = visual.customDims;
+        svg = svg
+          .replace(/(<svg[^>]*\bwidth=")[^"]*(")/i, `$1${w}$2`)
+          .replace(/(<svg[^>]*\bheight=")[^"]*(")/i, `$1${h}$2`);
       }
-      if (visual.type === "banner") return renderBannerSvg(visual);
-      if (visual.type === "process") return renderProcessSvg(visual);
-      if (visual.type === "stats") return renderStatsSvg(visual);
-      if (visual.type === "comparison") return renderComparisonSvg(visual);
-      if (visual.type === "checklist") return renderChecklistSvg(visual);
-      if (visual.type === "timeline") return renderTimelineSvg(visual);
-      if (visual.type === "pillars") return renderPillarsSvg(visual);
-      if (visual.type === "quote") return renderQuoteSvg(visual);
-      if (visual.type === "custom") return renderCustomSvg(visual);
-      return "";
+      return svg;
     }
 
     // Export Helpers (Real 2x PNG & Lossless SVG)
@@ -3082,7 +3105,7 @@ How Modern Blue-Green Cutover Runs
 
     function downloadPngFile(visual) {
       const svgStr = renderVisualSvg(visual);
-      const dims = TYPE_META[visual.type].dims;
+      const dims = getVisualDims(visual);
       const scale = 2;
       const img = new Image();
       const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
@@ -3857,9 +3880,14 @@ How Modern Blue-Green Cutover Runs
 
       if (!active) return;
       const meta = TYPE_META[active.type] || TYPE_META.custom;
+      const dims = getVisualDims(active);
       document.getElementById("active-visual-type-badge").textContent = active.imageDataUrl ? "Generated Asset Card" : meta.label;
       document.getElementById("active-visual-placement").textContent = active.placement || "";
-      document.getElementById("active-dimensions-label").textContent = `${meta.dims.w} × ${meta.dims.h} px`;
+      document.getElementById("active-dimensions-label").textContent = `${dims.w} × ${dims.h} px`;
+      const sizeSel = document.getElementById("visual-size-select");
+      if (sizeSel) {
+        sizeSel.value = active.customDims ? `${active.customDims.w}x${active.customDims.h}` : "auto";
+      }
 
       const aiRedesignBtn = document.getElementById("btn-ai-redesign");
       if (aiRedesignBtn) {
@@ -4650,6 +4678,24 @@ How Modern Blue-Green Cutover Runs
           const dirInput = document.getElementById("custom-layout-direction");
           const dir = dirInput ? dirInput.value.trim() : "";
           if (active) triggerAiRedesign(active, dir);
+        });
+      }
+
+      const visualSizeSel = document.getElementById("visual-size-select");
+      if (visualSizeSel) {
+        visualSizeSel.addEventListener("change", (e) => {
+          const active = getActiveVisual();
+          if (!active) return;
+          const val = e.target.value;
+          if (val === "auto") {
+            active.customDims = null;
+          } else {
+            const [w, h] = val.split("x").map(Number);
+            if (w && h) active.customDims = { w, h };
+          }
+          renderStudio();
+          const dims = getVisualDims(active);
+          showToast(`Visual size set to ${dims.w} × ${dims.h} px`);
         });
       }
 
