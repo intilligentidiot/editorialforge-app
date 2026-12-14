@@ -385,9 +385,9 @@ A) A bespoke, content-driven 'designSystem' (custom colors, headerStyle, canvasM
    - Example: SaaS / AI / Cloud -> 'minimal-floating' or 'dark-executive' header, 'dots' motif, cobalt/indigo/emerald accent.
 B) An unrestricted list of 'opportunities' directly grounded in what the article ACTUALLY discusses!
    Rules for 'opportunities':
-   1. CONTENT FIDELITY: Include EVERY genuinely visualizable concept in the article without artificial caps—short focused posts might warrant 2-3 visuals; rich long technical articles might warrant 5-8 visuals (you may even generate multiple 'custom', 'stats', or 'comparison' visuals if distinct sections justify them!). Conversely, never invent fake data or force templates that aren't in the text.
+   1. STRICT ACCURACY (ZERO FORCE-FILLING): Every single stat, number, date, step, and label MUST come directly from the article text. NEVER invent, pad, or force-fill items. If a visual type lacks real data in the article, DO NOT include it—prefer fewer, 100% accurate visuals over padded templates.
    2. Always include ONE 'banner' at index 0 as the hero cover image. Choose its layout thoughtfully from: split-editorial, photo-editorial, swiss-grid, editorial-framed, duotone-poster.
-   3. Use structured types ('stats', 'process', 'comparison', 'checklist', 'timeline', 'pillars', 'quote') whenever matching facts exist, AND aggressively use 'custom' to design bespoke one-of-a-kind diagrams that standard boxes cannot express (e.g., Operating Envelope Curves, 2x2 Tradeoff Matrices, Piping/System Topology Schematics, Layer Stacks, Flywheel Loops, Architecture Flowcharts, Anatomy Cutaways, Decision Trees, Cost Breakdowns)!
+   3. Strongly prefer 'custom' bespoke SVG diagrams whenever a concept, architecture, tradeoff, operating envelope, or system flow can be shown visually—design creative, publication-grade layouts (2x2 matrices, radial hubs, cross-sections, layered stacks, slope/barbell charts, flow schematics) rather than basic generic boxes! Use structured types ('stats', 'process', 'comparison', 'checklist', 'timeline', 'pillars', 'quote') ONLY when matching facts explicitly exist.
    4. For 'stats', choose best layout among: kpi-strip, highlight-split, bar-chart, big-type-grid, spec-datasheet. Put items in 'statsItems' (exact numbers & units from text, e.g. '>10,000 psi', '42%').
    5. For 'process', choose among: horizontal-stepper, bento-grid, vertical-timeline, cycle-loop. Put stages in 'processItems'.
    6. For 'comparison', choose among: editorial-table, contrast-cards, shift-ribbons, dark-light-split. Populate 'colA', 'colB', 'comparisonRows'.
@@ -396,7 +396,7 @@ B) An unrestricted list of 'opportunities' directly grounded in what the article
    9. For 'pillars', choose among: architectural-pillars, editorial-quadrant, pyramid-layers. Populate 'pillarItems'.
    10. For 'quote', choose between: magazine-quote, dark-thesis.
    11. For every 'custom' opportunity, author clean, vivid, non-overlapping inner SVG elements in 'svgBody' (no <svg> wrapper, double quotes only, strictly inside x: 70..1130 and y: 185..635 on a 1200x720 canvas, using theme tokens {{ACCENT}}, {{SURFACE}}, {{INK}}, {{MUTED_INK}}, {{HAIRLINE}}, {{SOFT_TINT}}, {{FONT_HEADING}}, {{FONT_BODY}}, {{FONT_MONO}} and #FFFFFF).
-   12. Crisp scannable copy: titles <= 42 chars, card descriptions <= 115 chars.
+   12. Crisp scannable copy that fits cleanly without truncation or empty voids: titles <= 36 chars, card descriptions <= 95 chars.
 ${focusInstruction ? `\nUSER SPECIFIC FOCUS / INSTRUCTION:\n${focusInstruction}\nMake sure your opportunities and designs directly fulfill this instruction!` : ""}
 
 ARTICLE TITLE: ${title}
