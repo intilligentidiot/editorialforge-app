@@ -1789,7 +1789,7 @@ How Modern Blue-Green Cutover Runs
     }
 
     function renderBannerSvg(v) {
-      const w = 1200, h = 630;
+      const { w, h } = getVisualDims(v);
       const { accent, surface, ink } = state.brand;
       const fonts = getFonts();
       const mutedInk = mixHex(ink, surface, 0.62);
